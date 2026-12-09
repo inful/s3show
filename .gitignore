@@ -1,0 +1,12 @@
+# The built binary. It is rebuilt from the source with "go build -o s3show
+# ./cmd/s3show", so there is no reason to keep a copy of it in the history.
+s3show
+
+# The helper the artwork checks use to capture a terminal. It is built from
+# ./cmd/ptycap by verify_art.sh and removed again when the checks are done.
+.ptycap
+
+# The raw asciinema recording the demo.gif is made from. It is a local
+# artifact: it holds the machine it was recorded on, and the gif is the
+# part worth sharing.
+demo.cast

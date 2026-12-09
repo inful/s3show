@@ -1,0 +1,30 @@
+#!/bin/bash
+# A fake rclone, so the live mode can be exercised without rclone, without
+# credentials and without a network. It answers the four subcommands s3show
+# uses and records the argument vector it was called with.
+#
+# It lives in the repository because the verification scripts depend on it: a
+# check that silently skips when its fixture is missing is not a check.
+case "$1" in
+  listremotes)
+    printf 'prod:\nstaging:\n'
+    ;;
+  copyto)
+    # The shape of rclone --stats-one-line: one line per interval.
+    for i in 1 2 3 4 5 6; do
+      printf 'Transferred: %d.%02d GiB / 2.0 GiB, %d%%, 12.5 MiB/s, ETA %ds\n' \
+        "$((i / 5))" "$((i * 20 % 100))" "$((i * 10))" "$((13 - i))"
+      sleep 0.25
+    done
+    ;;
+  cat)
+    printf '2026-12-09T09:14:02.011Z INFO  facility oslo accepted the batch\n'
+    printf '2026-12-09T09:14:03.442Z WARN  trondheim backlog above threshold\n'
+    printf '2026-12-09T09:14:05.297Z INFO  bergen checkpoint written\n'
+    ;;
+  tree)
+    printf 'reports/\nreports/2026/\nreports/2026/december/\nreports/2026/december/facility-report.pdf\n'
+    ;;
+esac
+echo "$@" >> "${FAKE_RCLONE_LOG:-/tmp/s3show-fake-rclone.log}"
+exit 0

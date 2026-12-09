@@ -1,0 +1,34 @@
+name: verify
+
+# The checks are the same ones the README tells a reader to run, so a green
+# run here means the same thing as a green run on a laptop.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          # The dependencies are vendored under third_party/, so the build
+          # needs no network beyond this checkout.
+          cache: false
+
+      - name: Build
+        run: go build ./...
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./...
+
+      - name: Acceptance checks
+        run: ./verify.sh
