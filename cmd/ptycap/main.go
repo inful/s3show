@@ -71,6 +71,12 @@ func main() {
 		fmt.Sprintf("COLUMNS=%d", cols),
 		fmt.Sprintf("LINES=%d", rows),
 	)
+	// CI is dropped on purpose. A library that draws colour asks the
+	// terminal whether it is one, and termenv answers "no" whenever CI is
+	// set, so the capture would show a program that has colour turned off
+	// on a terminal that has it on. The capture is about what the program
+	// draws on a terminal, so the child is given a terminal's environment.
+	cmd.Env = append(cmd.Env, "CI=")
 	// The child needs its own session with the pty as its controlling
 	// terminal, or it cannot ask the terminal about its size.
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true, Setctty: true}
