@@ -86,22 +86,36 @@ func (m catModel) View() string {
 	b.WriteString(m.theme.Caption.Render(fmt.Sprintf("  streaming %s from %s", m.file, m.facilityName())))
 	b.WriteString("\n\n")
 
-	// The rows of the window: a header, a gap, the helix, a gap and the
-	// telemetry. The telemetry gets what is left.
+	// The rows of the window: a header, a gap, the picture, a gap and the
+	// telemetry. The telemetry is as tall as the lines it holds, and the
+	// picture takes what is left, so the picture grows into the space the
+	// short file does not need.
 	height := m.height
 	if height <= 0 {
 		height = 24
 	}
-	helixRows := 0
-	if height >= 14 {
-		helixRows = 10
-		if helixRows > height-10 {
-			helixRows = height - 10
-		}
+
+	content := m.text.String()
+	lines := strings.Split(strings.TrimRight(content, "\n"), "\n")
+	if len(lines) == 1 && lines[0] == "" {
+		lines = nil
 	}
-	telemetryRows := height - 6 - helixRows
+	streamed := len(lines)
+	if m.cursor && !m.done {
+		lines = append(lines, "_")
+	}
+
+	// The telemetry panel is as tall as the stream it holds, with a little
+	// room for the lines that are still to come.
+	telemetryRows := len(lines) + 2
+	if telemetryRows > height-6 {
+		telemetryRows = height - 6
+	}
 	if telemetryRows < 3 {
 		telemetryRows = 3
+	}
+	helixRows := height - 4 - telemetryRows
+	if helixRows < 0 {
 		helixRows = 0
 	}
 
@@ -111,33 +125,22 @@ func (m catModel) View() string {
 			helixWidth = 8
 		}
 		phase := float64(m.frames) * 0.12
-		for _, line := range Helix(helixWidth, helixRows, phase, 0.8, m.style) {
-			b.WriteString(m.theme.Accent.Render(line))
+		helix := Helix(helixWidth, helixRows, phase, 0.8, m.style)
+		for _, line := range Panel("molecule", helix, m.width, helixRows+2, m.style) {
+			b.WriteString(line)
 			b.WriteString("\n")
 		}
-		b.WriteString("\n")
 	}
 
-	content := m.text.String()
-	lines := strings.Split(strings.TrimRight(content, "\n"), "\n")
-	if len(lines) == 1 && lines[0] == "" {
-		lines = nil
-	}
-	// Show only the lines that fit, the newest at the bottom.
-	start := 0
-	if len(lines) > telemetryRows {
-		start = len(lines) - telemetryRows
-	}
-	for _, l := range lines[start:] {
-		b.WriteString("  " + m.theme.Caption.Render(clipASCII(l, maxInt(4, m.width-2))))
-		b.WriteString("\n")
-	}
-	if m.cursor && !m.done {
-		b.WriteString(m.theme.OK.Render("  _"))
+	// The telemetry sits at the bottom of its panel, so the stream grows
+	// upward the way a terminal fills.
+	lines = alignBottom(lines, telemetryRows-2)
+	for _, line := range Panel(m.file, lines, m.width, telemetryRows, m.style) {
+		b.WriteString(line)
 		b.WriteString("\n")
 	}
 	b.WriteString(m.theme.Dim.Render(fmt.Sprintf("  %d lines  %.1fs elapsed  spin %.1f",
-		len(lines), m.elapsed.Seconds(), float64(m.frames)*0.12)))
+		streamed, m.elapsed.Seconds(), float64(m.frames)*0.12)))
 	return b.String()
 }
 
@@ -240,20 +243,20 @@ func (m treeModel) View() string {
 	}
 	// The tree gets the rows, the helix is drawn next to it when there is
 	// room for both.
-	treeRows := height - 6
+	treeRows := height - 4
 	if treeRows < 3 {
 		treeRows = 3
 	}
 	lines := m.lines
-	if len(lines) > treeRows {
-		lines = lines[len(lines)-treeRows:]
+	if len(lines) > treeRows-2 {
+		lines = lines[len(lines)-(treeRows-2):]
 	}
 	treeWidth := m.width
 	helixWidth := 0
 	if m.width >= 100 && height >= 16 {
 		// At a wide window the helix stands beside the tree.
 		helixWidth = 36
-		treeWidth = m.width - helixWidth
+		treeWidth = m.width - helixWidth - 2
 	}
 
 	// The header is laid out first, then the tree body, then the status.
@@ -264,22 +267,27 @@ func (m treeModel) View() string {
 		m.theme.Caption.Render(fmt.Sprintf("  growing the tree of %s", m.dir)),
 		"",
 	}
+
 	body := make([]string, 0, len(lines))
 	for _, l := range lines {
 		body = append(body, m.treeLine(l, treeWidth))
 	}
-	if helixWidth > 0 && len(body) > 0 {
-		helix := Helix(helixWidth, len(body), float64(m.frames)*0.12, 0.8, m.style)
-		for i := range body {
-			body[i] = padRight(body[i], treeWidth) + helix[i]
+	// The tree is framed, so the frame takes two columns and two rows.
+	treePanel := Panel("tree", body, treeWidth, treeRows, m.style)
+	if helixWidth > 0 {
+		helix := Helix(helixWidth, treeRows-2, float64(m.frames)*0.12, 0.8, m.style)
+		helixPanel := Panel("molecule", helix, helixWidth, treeRows, m.style)
+		for i := range treePanel {
+			treePanel[i] = treePanel[i] + "  " + helixPanel[i]
 		}
 	}
+
 	status := fmt.Sprintf("  %d entries  spin %.1f", len(m.lines), float64(m.frames)*0.12)
 	if visibleWidth(status) > m.width {
 		status = clipASCII(status, m.width)
 	}
 
-	out := append(header, body...)
+	out := append(header, treePanel...)
 	out = append(out, m.theme.Dim.Render(status))
 	return strings.Join(out, "\n")
 }
@@ -308,6 +316,22 @@ func RunTreeScene(scen *config.Scenarios, dir string, color bool, unicode bool, 
 	p := tea.NewProgram(m, tea.WithAltScreen())
 	_, err := p.Run()
 	return err
+}
+
+// alignBottom puts the lines at the bottom of a block of the given height.
+//
+// The stream of the cat scene grows upward, the way a terminal fills: the
+// newest line is the one at the bottom.
+func alignBottom(lines []string, height int) []string {
+	if height < 0 {
+		height = 0
+	}
+	if len(lines) > height {
+		lines = lines[len(lines)-height:]
+	}
+	out := make([]string, height)
+	copy(out[height-len(lines):], lines)
+	return out
 }
 
 // keep the lipgloss import honest: the tree uses it for the width clamp.

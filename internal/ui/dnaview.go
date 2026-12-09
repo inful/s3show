@@ -6,6 +6,7 @@ import (
 	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
 
 	"s3show/internal/config"
 	"s3show/internal/scenes"
@@ -86,12 +87,27 @@ func (m dnaModel) View() string {
 		width = 80
 	}
 
-	// The molecule stands on the left and the pipeline on the right. The
-	// molecule is the wide part, so it gets the space it needs and the
-	// pipeline takes the rest.
-	moleculeWidth := width * 3 / 5
-	if moleculeWidth < 24 {
-		moleculeWidth = width
+	// The rows of the window: a header, a gap, the body and a status line.
+	// The body fills the rest of the window, so the picture stands in the
+	// window instead of floating in it.
+	bodyRows := height - 4
+	if bodyRows < 3 {
+		bodyRows = 3
+	}
+
+	_, files := scenes.DNAProgress(m.sim)
+	// The panel is as wide as the molecule it holds, so the picture is not
+	// stranded in a field of empty frame. The molecule is measured first,
+	// then drawn at the width its own panel gives it.
+	moleculeWidth := 0
+	for _, f := range files {
+		if w := lipgloss.Width(f.Bases) + 6; w > moleculeWidth {
+			moleculeWidth = w
+		}
+	}
+	moleculeWidth += 4
+	if moleculeWidth > width*3/5 {
+		moleculeWidth = width * 3 / 5
 	}
 	consoleWidth := width - moleculeWidth - 2
 	if consoleWidth < 16 {
@@ -99,25 +115,25 @@ func (m dnaModel) View() string {
 		moleculeWidth = width
 	}
 
-	// The rows of the window: a header, a gap, the body and a status line.
-	bodyRows := height - 5
-	if bodyRows < 3 {
-		bodyRows = 3
-	}
-
-	_, files := scenes.DNAProgress(m.sim)
-	molecule := Molecule(files, moleculeWidth)
-	if len(molecule) > bodyRows {
-		molecule = molecule[len(molecule)-bodyRows:]
+	molecule := Molecule(files, moleculeWidth-4)
+	// The bases carry the colour of their nucleotide, so a pair is a green
+	// base over a red one and the eye reads the pairing off the colours.
+	for i, line := range molecule {
+		molecule[i] = colourBases(line, m.theme)
 	}
 
 	// The console shows the newest lines, so the pipeline reads from the
-	// bottom up like a log.
-	console := m.lines
-	if len(console) > bodyRows {
-		console = console[len(console)-bodyRows:]
+	// bottom up like a log. A line that holds nothing but bases is a
+	// sequence, and it gets the same colours as the molecule.
+	console := make([]string, 0, len(m.lines))
+	for _, l := range m.lines {
+		if isBases(l) {
+			console = append(console, colourBases(l, m.theme))
+			continue
+		}
+		console = append(console, l)
 	}
-
+	console = alignBottom(console, bodyRows-2)
 	var b strings.Builder
 	b.WriteString(m.theme.Title.Render("S3SHOW  dna scene"))
 	b.WriteString(m.theme.Dim.Render("   q / esc / ctrl+c to quit"))
@@ -125,23 +141,28 @@ func (m dnaModel) View() string {
 	b.WriteString(m.theme.Caption.Render("  assembling a molecule from the files that were moved"))
 	b.WriteString("\n\n")
 
-	rows := bodyRows
-	if len(console) > rows {
-		rows = len(console)
-	}
-	for i := 0; i < rows; i++ {
-		left := ""
-		if i < len(molecule) {
-			left = molecule[i]
+	// The two panels stand side by side. The frame is drawn with the
+	// glyphs of the style, so the plain ASCII set gives a square frame.
+	//
+	// Both panels are as tall as the window. The molecule sits at the top
+	// of its panel and grows as the pipeline reads the files, and the
+	// console sits at the bottom of its panel and grows upward, so the
+	// two read as a picture and a log.
+	left := Panel("molecule", molecule, moleculeWidth, bodyRows, m.style)
+	right := Panel("pipeline", console, consoleWidth, bodyRows, m.style)
+
+	for i := 0; i < bodyRows; i++ {
+		l := ""
+		if i < len(left) {
+			l = left[i]
 		}
-		left = padRight(clipASCII(left, moleculeWidth), moleculeWidth)
-		right := ""
-		if i < len(console) {
-			right = clipASCII(console[i], consoleWidth)
+		r := ""
+		if i < len(right) {
+			r = right[i]
 		}
-		b.WriteString(m.theme.Accent.Render(left))
+		b.WriteString(l)
 		b.WriteString("  ")
-		b.WriteString(m.theme.File.Render(right))
+		b.WriteString(r)
 		b.WriteString("\n")
 	}
 

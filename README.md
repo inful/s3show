@@ -195,6 +195,17 @@ in:
 The two strands run in opposite directions, which is what a molecule is, and
 the rungs between them are the base pairs.
 
+Every base is drawn in the colour of its nucleotide — adenine green,
+cytosine blue, guanine amber, thymine red — so a pair is a green base over
+a red one and the eye reads the pairing off the colours rather than off the
+letters. The bases the pipeline prints carry the same colours, so the output
+and the picture are visibly the same sequence.
+
+Each scene is framed: a titled panel around the artwork and a titled panel
+around the log beside it. The frames are drawn with the glyph set of the
+scene, so the plain ASCII set gives a square frame and the Unicode set a
+rounded one.
+
 The animated view is built with Bubble Tea and Lip Gloss, with Bubbles
 providing the progress bar and the scrolling viewport.
 
@@ -228,8 +239,10 @@ in the plain transcript:
 
 (In the animated view the same row is drawn with the block characters `█` and
 `░` for the bar, and the file name and route are elided with `...` when they
-do not fit, never cut mid-word. In the plain transcript the route sits on
-its own line above the file row, and a long name is elided the same way, so
+do not fit, never cut mid-word. The fill of the bar runs from the colour of
+the strand to the colour of the accent, so a bar in flight reads as a
+gradient. In the plain transcript the route sits on its own line above the
+file row, and a long name is elided the same way, so
 `sample-0421_S1_L001_...` is how a long file name appears there. The plain
 transcript's own log lines are elided harder still — they are frozen against
 the baseline, so a route in one of them can read `oslo -> trondheim`.)
@@ -247,9 +260,9 @@ diagonals `╱ ╲`, the packets travelling along a link are `●`, the progress
 bars are filled with the block characters `█` and `░`, and the sparkline is a
 ramp of the blocks `▁▂▃▄▅▆▇█`. The colour carries meaning rather than
 decoration: the two strands of the helix are drawn in two different colours so
-that the twist is readable, the labels are bright, the borders are dim, and
-the packets are amber so that a travelling packet is easy to pick out of the
-picture.
+that the twist is readable, the four bases are drawn in the four colours of
+their nucleotide, the labels are bright, the borders are dim, and the packets
+are amber so that a travelling packet is easy to pick out of the picture.
 
 The plain transcript and the `--capture` file are the exception. They carry
 zero ANSI bytes and none of the glyphs of the artwork in every mode, because

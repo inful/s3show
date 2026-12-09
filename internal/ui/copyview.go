@@ -9,6 +9,7 @@ import (
 	"github.com/charmbracelet/bubbles/viewport"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/muesli/termenv"
 
 	"s3show/internal/config"
 	"s3show/internal/scenes"
@@ -739,6 +740,9 @@ func RunCopyScene(scen *config.Scenarios, color bool, unicode bool, speed float6
 // newProgressBars builds the bars of the copy scene. The fill characters
 // are ASCII, so the bars survive a projector font, and the colours are
 // dropped when colour is off.
+//
+// The fill runs from the colour of the strand to the colour of the accent,
+// so a bar in flight reads as a gradient rather than as a flat block.
 func newProgressBars(count int, color bool) []progress.Model {
 	bars := make([]progress.Model, 0, count)
 	for i := 0; i < count; i++ {
@@ -747,7 +751,15 @@ func newProgressBars(count int, color bool) []progress.Model {
 			progress.WithFillCharacters('#', '.'),
 			progress.WithoutPercentage(),
 		)
-		if !color {
+		if color {
+			p = progress.New(
+				progress.WithWidth(28),
+				progress.WithFillCharacters('#', '.'),
+				progress.WithoutPercentage(),
+				progress.WithScaledGradient("#38bdf8", "#c084fc"),
+				progress.WithColorProfile(termenv.TrueColor),
+			)
+		} else {
 			// An empty colour means termenv writes no escape sequence.
 			p.FullColor = ""
 			p.EmptyColor = ""

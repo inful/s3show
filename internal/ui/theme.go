@@ -26,6 +26,13 @@ type Theme struct {
 	StrandA lipgloss.Style
 	StrandB lipgloss.Style
 	Packet  lipgloss.Style
+
+	// The colours of the bases, one for each nucleotide: adenine green,
+	// cytosine blue, guanine amber and thymine red.
+	BaseA lipgloss.Style
+	BaseC lipgloss.Style
+	BaseG lipgloss.Style
+	BaseT lipgloss.Style
 }
 
 // NewTheme builds the theme. When colour is off, every style is plain.
@@ -36,6 +43,7 @@ func NewTheme(color bool) Theme {
 			Title: plain, Caption: plain, OK: plain, Warn: plain, Dim: plain,
 			File: plain, Accent: plain, Bar: plain,
 			StrandA: plain, StrandB: plain, Packet: plain,
+			BaseA: plain, BaseC: plain, BaseG: plain, BaseT: plain,
 		}
 	}
 	return Theme{
@@ -51,6 +59,11 @@ func NewTheme(color bool) Theme {
 		StrandA: lipgloss.NewStyle().Foreground(lipgloss.Color("#38bdf8")),
 		StrandB: lipgloss.NewStyle().Foreground(lipgloss.Color("#f472b6")),
 		Packet:  lipgloss.NewStyle().Foreground(lipgloss.Color("#fbbf24")),
+
+		BaseA: lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#4ade80")),
+		BaseC: lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#60a5fa")),
+		BaseG: lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#fbbf24")),
+		BaseT: lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#fb7185")),
 	}
 }
 
