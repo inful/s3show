@@ -268,6 +268,8 @@ func knownOptions(name string) (map[string]bool, error) {
 		return map[string]bool{"file": true}, nil
 	case "tree":
 		return map[string]bool{"dir": true}, nil
+	case "dna":
+		return map[string]bool{}, nil
 	case "live cat":
 		return map[string]bool{"remote": true, "path": true}, nil
 	case "live copyto":

@@ -100,19 +100,35 @@ func scenarioFile(configured string) string {
 	return config.ScenarioPath(exe, workDir)
 }
 
+// The scenes of the show, in the order they run.
+const (
+	sceneCopy = "copy"
+	sceneCat  = "cat"
+	sceneTree = "tree"
+	sceneDNA  = "dna"
+)
+
 // dispatch runs the requested command.
 func dispatch(cmd *config.Command, scen *config.Scenarios, out, stdout, stderr io.Writer, color, plain, unicode bool) (int, error) {
 	switch cmd.Name {
 	case "demo":
-		return runScenes(cmd, scen, out, stdout, stderr, color, plain, unicode, true, true, true, false)
+		return runScenes(cmd, scen, out, stdout, stderr, color, plain, unicode,
+			[]string{sceneCopy, sceneCat, sceneTree, sceneDNA}, false)
 	case "show":
-		return runScenes(cmd, scen, out, stdout, stderr, color, plain, unicode, true, true, true, true)
+		return runScenes(cmd, scen, out, stdout, stderr, color, plain, unicode,
+			[]string{sceneCopy, sceneCat, sceneTree, sceneDNA}, true)
 	case "copy":
-		return runScenes(cmd, scen, out, stdout, stderr, color, plain, unicode, true, false, false, false)
+		return runScenes(cmd, scen, out, stdout, stderr, color, plain, unicode,
+			[]string{sceneCopy}, false)
 	case "cat":
-		return runScenes(cmd, scen, out, stdout, stderr, color, plain, unicode, false, true, false, false)
+		return runScenes(cmd, scen, out, stdout, stderr, color, plain, unicode,
+			[]string{sceneCat}, false)
 	case "tree":
-		return runScenes(cmd, scen, out, stdout, stderr, color, plain, unicode, false, false, true, false)
+		return runScenes(cmd, scen, out, stdout, stderr, color, plain, unicode,
+			[]string{sceneTree}, false)
+	case "dna":
+		return runScenes(cmd, scen, out, stdout, stderr, color, plain, unicode,
+			[]string{sceneDNA}, false)
 	case "live":
 		return runLive(cmd, scen, out, stdout, color, plain, unicode)
 	case "help":
@@ -130,11 +146,12 @@ type sceneCaption struct {
 	text string
 }
 
-// showCaptions are the captions of the three scenes of the show.
+// showCaptions are the captions of the scenes of the show.
 var showCaptions = []sceneCaption{
 	{"copying a manifest between two facilities"},
 	{"reading a file back out of the object store"},
 	{"listing the directory tree"},
+	{"assembling a molecule from the files that were moved"},
 }
 
 // writeCaption prints the caption of a scene. It is written to the plain
@@ -148,7 +165,10 @@ func writeCaption(w io.Writer, index, total int) {
 }
 
 // runScenes runs the requested simulated scenes.
-func runScenes(cmd *config.Command, scen *config.Scenarios, out, stdout, stderr io.Writer, color, plain, unicode bool, copy, catScene, tree bool, captions bool) (int, error) {
+//
+// The scenes are named in the order they run, so a command that runs one of
+// them says which, and the show runs all of them.
+func runScenes(cmd *config.Command, scen *config.Scenarios, out, stdout, stderr io.Writer, color, plain, unicode bool, scenes []string, captions bool) (int, error) {
 	opts, err := config.ParseCommandOptions(cmd.Name, cmd.Options())
 	if err != nil {
 		return 2, err
@@ -202,16 +222,7 @@ func runScenes(cmd *config.Command, scen *config.Scenarios, out, stdout, stderr 
 	// scene counts the scenes that are about to run, so the caption can say
 	// which one of them this is.
 	scene := 0
-	total := 0
-	if copy {
-		total++
-	}
-	if catScene {
-		total++
-	}
-	if tree {
-		total++
-	}
+	total := len(scenes)
 	// caption prints the line the presenter narrates over, if the command
 	// asked for captions.
 	caption := func() {
@@ -220,55 +231,60 @@ func runScenes(cmd *config.Command, scen *config.Scenarios, out, stdout, stderr 
 		}
 		scene++
 	}
-	if plain {
-		if copy {
-			caption()
+	// plain writes the scene as a static transcript, and animated runs it
+	// on the screen. Both take the same scene list, so the two never
+	// drift apart.
+	plainScene := func(name string) error {
+		switch name {
+		case sceneCopy:
 			ui.PlainCopyScene(out, scen)
-		}
-		if catScene {
-			caption()
+		case sceneCat:
 			ui.PlainCatScene(out, scen, file)
-		}
-		if tree {
-			caption()
+		case sceneTree:
 			ui.PlainTreeScene(out, scen, dir)
+		case sceneDNA:
+			ui.PlainDNAScene(out, scen)
+		}
+		return nil
+	}
+	animatedScene := func(name string) error {
+		switch name {
+		case sceneCopy:
+			return ui.RunCopyScene(scen, color, unicode, speed)
+		case sceneCat:
+			return ui.RunCatScene(scen, file, color, unicode, speed)
+		case sceneTree:
+			return ui.RunTreeScene(scen, dir, color, unicode, speed)
+		case sceneDNA:
+			return ui.RunDNAScene(scen, color, unicode, speed)
+		}
+		return nil
+	}
+	if plain {
+		for _, name := range scenes {
+			caption()
+			if err := plainScene(name); err != nil {
+				return 1, err
+			}
 		}
 		return 0, nil
 	}
 	// In the animated mode the transcript is written next to the animation
 	// when a capture file was asked for.
 	if cmd.Global.Capture != "" {
-		if copy {
+		for _, name := range scenes {
 			caption()
-			ui.PlainCopyScene(out, scen)
-		}
-		if catScene {
-			caption()
-			ui.PlainCatScene(out, scen, file)
-		}
-		if tree {
-			caption()
-			ui.PlainTreeScene(out, scen, dir)
+			if err := plainScene(name); err != nil {
+				return 1, err
+			}
 		}
 		// The captions of the animated scenes are written again below, so
 		// the counter starts over.
 		scene = 0
 	}
-	if copy {
+	for _, name := range scenes {
 		caption()
-		if err := ui.RunCopyScene(scen, color, unicode, speed); err != nil {
-			return 1, err
-		}
-	}
-	if catScene {
-		caption()
-		if err := ui.RunCatScene(scen, file, color, unicode, speed); err != nil {
-			return 1, err
-		}
-	}
-	if tree {
-		caption()
-		if err := ui.RunTreeScene(scen, dir, color, unicode, speed); err != nil {
+		if err := animatedScene(name); err != nil {
 			return 1, err
 		}
 	}
@@ -337,14 +353,15 @@ Global options (accepted before or after the command):
   --version             print the version
 
 Commands:
-  demo                  run the copy, cat and tree scenes
-  show                  run the copy, cat and tree scenes with captions
+  demo                  run the copy, cat, tree and dna scenes
+  show                  run the copy, cat, tree and dna scenes with captions
   copy                  run the copy scene
                         --from FACILITY --to FACILITY --file NAME
   cat                   run the cat scene
                         --file NAME
   tree                  run the tree scene
                         --dir PATH
+  dna                   run the pipeline scene that assembles a molecule
   live cat              rclone cat a remote file
                         --remote NAME [--path P]
   live copyto           rclone copyto a file to a remote

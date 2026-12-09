@@ -1,0 +1,50 @@
+
+=== DNA SCENE ===
+    assembling a molecule from 6 files
+    each checksum is decoded into bases, and the bases pair up into a molecule
+
+    pipeline: reading manifest.csv from bergen
+    pipeline: verified sha256:9c1f4b2ae7d0, decoded 24 bases
+    > manifest.csv
+    GCTAACTTCAGTAGGGTGCTTCAA
+    pipeline: reading telemetry-2026-12-04.log from bergen
+    pipeline: verified sha256:41ab77c9e210, decoded 24 bases
+    > telemetry-2026-12-04.log
+    CAACGGGTCTCTTAGCTGAGACAA
+    pipeline: reading inventory.parquet from oslo
+    pipeline: verified sha256:7de2035fb9a1, decoded 24 bases
+    > inventory.parquet
+    CTTCTGAGAAATCCTTGTGCGGAC
+    pipeline: reading facility-report.pdf from oslo
+    pipeline: verified sha256:5c8a1d09fb43, decoded 24 bases
+    > facility-report.pdf
+    CCTAGAGGACTCAAGCTTGTCAAT
+    pipeline: reading sensor-grid-2026-11-30.parquet from bergen
+    pipeline: verified sha256:c4e8a017bb52, decoded 24 bases
+    > sensor-grid-2026-11-30.parquet
+    TACATGGAGGAAACCTGTGTCCAG
+    pipeline: reading oslo-index.parquet from oslo
+    pipeline: verified sha256:19f8c5a3d0e7, decoded 24 bases
+    > oslo-index.parquet
+    ACGCTTGATACCGGATTCAATGCT
+    dna: 6 files read, 144 bases assembled
+
+    5'-GCTAACTTCAGTAGGGTGCTTCAA-3'
+       ||||||||||||||||||||||||
+    3'-CGATTGAAGTCATCCCACGAAGTT-5'
+    5'-CAACGGGTCTCTTAGCTGAGACAA-3'
+       ||||||||||||||||||||||||
+    3'-GTTGCCCAGAGAATCGACTCTGTT-5'
+    5'-CTTCTGAGAAATCCTTGTGCGGAC-3'
+       ||||||||||||||||||||||||
+    3'-GAAGACTCTTTAGGAACACGCCTG-5'
+    5'-CCTAGAGGACTCAAGCTTGTCAAT-3'
+       ||||||||||||||||||||||||
+    3'-GGATCTCCTGAGTTCGAACAGTTA-5'
+    5'-TACATGGAGGAAACCTGTGTCCAG-3'
+       ||||||||||||||||||||||||
+    3'-ATGTACCTCCTTTGGACACAGGTC-5'
+    5'-ACGCTTGATACCGGATTCAATGCT-3'
+       ||||||||||||||||||||||||
+    3'-TGCGAACTATGGCCTAAGTTACGA-5'
+

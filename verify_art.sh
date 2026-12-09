@@ -71,7 +71,7 @@ u3=$(LC_ALL=C perl -CSD -ne 'while(/([\x{2500}-\x{257F}\x{2580}-\x{259F}\x{25A0}
 [ "$u3" -gt 0 ]; chk $? "--no-color still writes Unicode ($u3 found)"
 
 echo "== the plain transcript is byte-identical to the pre-round baseline =="
-for c in show copy cat tree; do
+for c in show copy cat tree dna; do
   ./s3show $c --no-color --plain >/tmp/vt-$c.txt 2>/dev/null
   if diff -q .plain-baseline/$c.txt /tmp/vt-$c.txt >/dev/null 2>&1; then
     ok "the $c transcript is unchanged"
@@ -81,7 +81,7 @@ for c in show copy cat tree; do
 done
 
 echo "== the plain transcript is ASCII with --ascii too =="
-for c in show copy cat tree; do
+for c in show copy cat tree dna; do
   ./s3show $c --no-color --plain --ascii >/tmp/vt-a-$c.txt 2>/dev/null
   if diff -q .plain-baseline/$c.txt /tmp/vt-a-$c.txt >/dev/null 2>&1; then
     ok "the $c transcript is unchanged with --ascii"
@@ -95,7 +95,7 @@ echo "== the plain transcript carries no escape byte and no artwork glyph =="
 # from the scenario, and a name may carry one. A glyph of the artwork is
 # not: it needs a font the reader may not have.
 artwork='\x{2500}-\x{257F}\x{2580}-\x{259F}\x{25A0}-\x{25FF}\x{00B7}'
-for c in show demo copy cat tree; do
+for c in show demo copy cat tree dna; do
   ./s3show $c --no-color --plain >/tmp/vt-p.txt 2>/dev/null
   esc=$(LC_ALL=C tr -cd '\033' </tmp/vt-p.txt | wc -l | tr -d ' ')
   art=$(LC_ALL=C perl -CSD -ne "while(/([$artwork])/g){print \"\$1\\n\"}" /tmp/vt-p.txt | wc -l | tr -d ' ')
@@ -145,7 +145,7 @@ echo "== the help documents --ascii =="
 ./s3show --help 2>/dev/null | grep -q -- '--ascii'; chk $? "--help documents --ascii"
 
 echo "== the commands exit as they should =="
-for c in "--help" "--version" "show" "demo" "copy" "cat" "tree"; do
+for c in "--help" "--version" "show" "demo" "copy" "cat" "tree" "dna"; do
   ./s3show $c --no-color --plain >/dev/null 2>&1; chk $? "'$c' exits 0"
 done
 ./s3show nosuchcommand >/dev/null 2>&1; [ $? -ne 0 ]; chk $? "an unknown command exits nonzero"

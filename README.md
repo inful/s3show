@@ -3,8 +3,9 @@
 ![s3show demo](demo.gif)
 
 s3show is a terminal showpiece for moving files between facilities over S3 with
-rclone. It simulates three scenes — a parallel copy, a telemetry `cat` and a
-growing directory tree — and it can also drive the real `rclone` binary against
+rclone. It simulates four scenes — a parallel copy, a telemetry `cat`, a
+growing directory tree and a pipeline that assembles a DNA molecule from the
+files that were moved — and it can also drive the real `rclone` binary against
 a real remote.
 
 The simulated scenes need **no rclone, no S3 credentials and no network**. The
@@ -102,11 +103,12 @@ Global options work before **and** after the command word.
 
 | Command | Options | What it does |
 | --- | --- | --- |
-| `demo` | | runs the copy, cat and tree scenes |
-| `show` | | runs the copy, cat and tree scenes with captions |
+| `demo` | | runs the copy, cat, tree and dna scenes |
+| `show` | | runs the copy, cat, tree and dna scenes with captions |
 | `copy` | `--from FACILITY` `--to FACILITY` `--file NAME` | runs the copy scene |
 | `cat` | `--file NAME` | runs the cat scene |
 | `tree` | `--dir PATH` | runs the tree scene |
+| `dna` | | runs the pipeline scene that assembles a molecule |
 | `live cat` | `--remote NAME` `--path P` | `rclone cat REMOTE:PATH` |
 | `live copyto` | `--remote NAME` `--path P` `--src LOCAL` | `rclone copyto LOCAL REMOTE:PATH` |
 | `live tree` | `--remote NAME` `--path P` | `rclone tree REMOTE:PATH` |
@@ -132,14 +134,15 @@ Global options (accepted before or after the command):
   --version             print the version
 
 Commands:
-  demo                  run the copy, cat and tree scenes
-  show                  run the copy, cat and tree scenes with captions
+  demo                  run the copy, cat, tree and dna scenes
+  show                  run the copy, cat, tree and dna scenes with captions
   copy                  run the copy scene
                         --from FACILITY --to FACILITY --file NAME
   cat                   run the cat scene
                         --file NAME
   tree                  run the tree scene
                         --dir PATH
+  dna                   run the pipeline scene that assembles a molecule
   live cat              rclone cat a remote file
                         --remote NAME [--path P]
   live copyto           rclone copyto a file to a remote
@@ -165,6 +168,26 @@ timestamps and sources, the way a remote `cat` would print it.
 
 **Tree** — a nested directory tree grows branch by branch, one entry per beat.
 
+**DNA** — a pipeline reads the files that were moved, one at a time, and
+decodes the checksum of each one into bases. The bases of all the files make
+one strand of a molecule, and the strand that pairs with it is the
+complement: A pairs with T, and C pairs with G. The molecule grows on the
+left while the pipeline runs on the right, and the output it prints is the
+same sequence the picture is drawn from.
+
+The molecule is drawn as a horizontal duplex. Each file is one row, so the
+bases of a file stay together and the row a file made is the row it is seen
+in:
+
+```
+  5'-GCTAACTTCAGTAGGGTGCTTCAA-3'
+     |||||||||||||||||||||||||
+  3'-CGATTGAAGTCATCCCACGAAGTT-5'
+```
+
+The two strands run in opposite directions, which is what a molecule is, and
+the rungs between them are the base pairs.
+
 The animated view is built with Bubble Tea and Lip Gloss, with Bubbles
 providing the progress bar and the scrolling viewport.
 
@@ -174,8 +197,8 @@ The copy scene is drawn in four parts:
 
 **The facility topology** — one framed box per facility, each carrying its
 full name, for example `oslo`, `bergen`, `trondheim`, `skien` and `tromsø`.
-Lines join the boxes, each line
-labelled with the current rate such as `5.5 MiB/s`, and small packets travel
+Lines join the boxes, each line labelled with the current rate such as
+`5.5 MiB/s`, and small packets travel
 along the lines as the bytes move. The boxes are never abbreviated: the name
 of a facility is the point of the picture. A name that will not fit is
 elided with a marker rather than cut mid-word, and at a width too narrow to
@@ -253,9 +276,10 @@ facility topology and spinning double helix as the animated view, followed by
 one row per transfer with its progress bar, its throughput sparkline, the
 rate, the ETA and the route. It is a static frame rather than an animation,
 but a washed-out projector still gets the artwork instead of a wall of log
-lines. The cat and tree scenes follow with their own transcripts, and the
-tree is drawn with plain ASCII branches so that no font has to cope with
-box-drawing characters.
+lines. The cat, tree and dna scenes follow with their own transcripts, and
+the tree is drawn with plain ASCII branches so that no font has to cope with
+box-drawing characters. The molecule is drawn with letters and pipes, so it
+is plain ASCII as well.
 
 The transcript stays escape-free and free of the artwork glyphs in every
 mode, including the Unicode and coloured animated view, and `--ascii` does
@@ -280,7 +304,8 @@ demo always has something to show.
   names to rename the sites on screen.
 - `transfers` — the transfer fixtures. Each one names a file, a source and a
   target facility, a size, a chunk count, a checksum, an ETag and a retry
-  count. There are six, and they move in parallel.
+  count. There are six, and they move in parallel. The checksum is read by
+  the dna scene as well: the pipeline decodes it into bases.
 - `telemetry` — the telemetry lines the cat scene streams.
 - `tree` — the directory entries the tree scene grows, as flat paths.
 - `files` — the contents the cat scene prints.
@@ -357,6 +382,7 @@ terminal. The layout follows the window size and is correct at 80x24 and at
 ./s3show copy --from bergen --to oslo --plain
 ./s3show cat --file manifest.csv --plain
 ./s3show tree --dir reports/ --plain
+./s3show dna --plain
 ./s3show --capture /tmp/s3show-demo.txt show
 ./s3show live listremotes
 ```
@@ -399,11 +425,12 @@ practise talking over the animation.
 It writes the plain transcript to the file while the animation runs. The file
 contains no escape bytes, so it pastes into a document as it is.
 
-**Pause between the scenes.** `show` runs three scenes in order and prints a
-caption before each one, for example `[scene 1/3] copying a manifest between
+**Pause between the scenes.** `show` runs four scenes in order and prints a
+caption before each one, for example `[scene 1/4] copying a manifest between
 two facilities`. The caption tells you what is on screen and what to say about
 it. Run the scenes one at a time if you would rather control the pace
-yourself: `./s3show copy`, then `./s3show cat`, then `./s3show tree`.
+yourself: `./s3show copy`, then `./s3show cat`, then `./s3show tree`, then
+`./s3show dna`.
 
 **Know the failure.** If `rclone` is not installed, or the remote is not
 configured, the live commands print one friendly line and exit nonzero. They

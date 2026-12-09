@@ -166,6 +166,32 @@ func PlainCatScene(w io.Writer, scen *config.Scenarios, file string) {
 	p.WriteLine("")
 }
 
+// PlainDNAScene runs the dna scene and writes it as a static transcript.
+func PlainDNAScene(w io.Writer, scen *config.Scenarios) {
+	p := NewPlainWriter(w)
+	p.Banner(scenes.Caption{
+		Title: "DNA SCENE",
+		Lines: []string{
+			fmt.Sprintf("assembling a molecule from %d files", len(scen.Transfers)),
+			"each checksum is decoded into bases, and the bases pair up into a molecule",
+		},
+	})
+	sim := scenes.NewDNA(scen)
+	for !sim.Done() {
+		for _, e := range sim.Advance(120) {
+			p.WriteLine("    " + e.Describe())
+		}
+	}
+	// The molecule is drawn under the pipeline that built it, so the
+	// picture and the output are the same numbers.
+	p.WriteLine("")
+	_, files := scenes.DNAProgress(sim)
+	for _, line := range Molecule(files, plainArtWidth-4) {
+		p.WriteLine("    " + line)
+	}
+	p.WriteLine("")
+}
+
 // PlainTreeScene runs the tree scene and writes it as a static transcript.
 func PlainTreeScene(w io.Writer, scen *config.Scenarios, dir string) {
 	p := NewPlainWriter(w)
