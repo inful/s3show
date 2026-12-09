@@ -1,12 +1,8 @@
 #!/bin/bash
-# Full acceptance check for s3show. Run from /Users/inful/s3show.
-cd /Users/inful/s3show || exit 1
-export PATH=$PATH:/opt/homebrew/bin
+# Full acceptance check for s3show. Run it from the root of the checkout.
+cd "$(dirname "$0")" || exit 1
 export GOWORK=off
 export GOFLAGS=-mod=readonly
-export GOPROXY=file:///Users/inful/go/pkg/mod/cache/download
-export GOSUMDB=off
-export GOPRIVATE='*'
 fails=0
 ok(){ printf '  PASS  %s\n' "$1"; }
 bad(){ printf '  FAIL  %s\n' "$1"; fails=$((fails+1)); }

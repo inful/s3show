@@ -10,13 +10,9 @@
 # The capture runs through cmd/ptycap, which sets the window size BEFORE the
 # child starts. "script -q" does not: it leaves the child with the parent's
 # size, so it silently measures the wrong width. Do not use it here.
-cd /Users/inful/s3show || exit 1
-export PATH=$PATH:/opt/homebrew/bin
+cd "$(dirname "$0")" || exit 1
 export GOWORK=off
 export GOFLAGS=-mod=readonly
-export GOPROXY=file:///Users/inful/go/pkg/mod/cache/download
-export GOSUMDB=off
-export GOPRIVATE='*'
 fails=0
 ok(){ printf '  PASS  %s\n' "$1"; }
 bad(){ printf '  FAIL  %s\n' "$1"; fails=$((fails+1)); }
