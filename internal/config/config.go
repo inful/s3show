@@ -52,7 +52,7 @@ func usagef(format string, args ...any) error {
 // Defaults are the values used when a flag is not given.
 const (
 	DefaultSpeed   = 1.0
-	DefaultCatFile = "manifest.csv"
+	DefaultCatFile = "sample-sheet.csv"
 )
 
 // Parse reads the argument list. Global options are accepted before and after

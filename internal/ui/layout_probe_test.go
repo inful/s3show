@@ -44,7 +44,7 @@ func TestLayoutFits(t *testing.T) {
 			t.Errorf("copy at %dx%d: height %d > %d", size.w, size.h, h, size.h)
 		}
 		// cat scene
-		am := catModel{scen: scen, file: "manifest.csv", theme: NewTheme(true), sim: scenes.NewCat(scen, "manifest.csv"), speed: 1}
+		am := catModel{scen: scen, file: config.DefaultCatFile, theme: NewTheme(true), sim: scenes.NewCat(scen, config.DefaultCatFile), speed: 1}
 		am = am.resizeFor(size.w, size.h)
 		for i := 0; i < 200 && !am.sim.Done(); i++ {
 			for _, e := range am.sim.Advance(60) {
@@ -308,7 +308,7 @@ func TestThePlainScenesKeepTheirBoxes(t *testing.T) {
 	}
 
 	catOut := &strings.Builder{}
-	PlainCatScene(catOut, scen, "manifest.csv")
+	PlainCatScene(catOut, scen, config.DefaultCatFile)
 	catText := catOut.String()
 	if !strings.Contains(catText, "CAT SCENE") {
 		t.Error("the plain cat scene has no banner")
@@ -322,7 +322,7 @@ func TestThePlainScenesKeepTheirBoxes(t *testing.T) {
 	}
 	// The tree grows branch by branch, so the entries are nested under the
 	// directory they belong to.
-	if !strings.Contains(treeText, "reports/") {
+	if !strings.Contains(treeText, "qc/") {
 		t.Error("the plain tree scene has no directory")
 	}
 }
@@ -442,7 +442,7 @@ func TestSparklineWidth(t *testing.T) {
 
 // TestBarsWidth proves the bars never exceed the width they are given.
 func TestBarsWidth(t *testing.T) {
-	labels := []string{"manifest.csv", "inventory.parquet", "facility-report.pdf"}
+	labels := []string{"sample-sheet.csv", "sample-0421.bam", "annotations.gff3"}
 	values := []float64{12.5, 88.25, 3}
 	for _, unicode := range []bool{false, true} {
 		s := NewStyle(false, unicode)
@@ -466,7 +466,7 @@ func TestPlainTranscriptIsClean(t *testing.T) {
 	scen := config.BuiltIn()
 	var b strings.Builder
 	PlainCopyScene(&b, scen)
-	PlainCatScene(&b, scen, "manifest.csv")
+	PlainCatScene(&b, scen, config.DefaultCatFile)
 	PlainTreeScene(&b, scen, "")
 
 	out := b.String()

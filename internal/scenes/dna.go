@@ -29,6 +29,25 @@ type DNAFile struct {
 	Bases    string
 }
 
+// Record is the name of the sequence the file decoded to.
+//
+// It is the name a FASTA record carries, so the pipeline output reads like
+// the output of a sequencer rather than a list of file names. The extension
+// is not part of the name: a record is named after what it holds, not after
+// the file it came from.
+func (f DNAFile) Record() string {
+	name := f.Name
+	// A compressed file carries two extensions ("sample.vcf.gz"), and both
+	// are part of how the file is stored rather than what it holds.
+	if strings.HasSuffix(name, ".gz") {
+		name = strings.TrimSuffix(name, ".gz")
+	}
+	if i := strings.LastIndex(name, "."); i > 0 {
+		name = name[:i]
+	}
+	return name
+}
+
 // Partner returns the strand that pairs with this file's strand.
 //
 // The two strands of a molecule run in opposite directions, so the partner
@@ -89,7 +108,7 @@ func (d *dnaSim) Advance(dt int64) []Event {
 		})
 		out = append(out, Event{
 			Kind:   EventLog,
-			Detail: fmt.Sprintf("> %s", f.Name),
+			Detail: fmt.Sprintf(">%s %d bp", f.Record(), len(f.Bases)),
 		})
 		out = append(out, Event{
 			Kind:   EventLog,

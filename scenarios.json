@@ -33,7 +33,7 @@
   ],
   "transfers": [
     {
-      "file": "manifest.csv",
+      "file": "sample-sheet.csv",
       "from": "oslo",
       "to": "bergen",
       "size": 4812390,
@@ -43,17 +43,17 @@
       "etag": "\"6f3ad91c0e5b\""
     },
     {
-      "file": "telemetry-2026-12-04.log",
+      "file": "sample-0421_S1_L001_R1_001.fastq",
       "from": "oslo",
       "to": "bergen",
-      "size": 18233776,
-      "chunks": 96,
+      "size": 51380224,
+      "chunks": 64,
       "checksum": "sha256:41ab77c9e210",
       "retries": 2,
       "etag": "\"b18c7e44a902\""
     },
     {
-      "file": "inventory.parquet",
+      "file": "sample-0421.bam",
       "from": "bergen",
       "to": "oslo",
       "size": 137904512,
@@ -63,7 +63,7 @@
       "etag": "\"0fd3ab7719ce\""
     },
     {
-      "file": "facility-report.pdf",
+      "file": "sample-0422.vcf.gz",
       "from": "bergen",
       "to": "oslo",
       "size": 2204160,
@@ -73,17 +73,17 @@
       "etag": "\"ae71b0c94f28\""
     },
     {
-      "file": "sensor-grid-2026-11-30.parquet",
+      "file": "reference.fasta.gz",
       "from": "oslo",
       "to": "bergen",
-      "size": 51380224,
-      "chunks": 64,
+      "size": 18233776,
+      "chunks": 96,
       "checksum": "sha256:c4e8a017bb52",
       "retries": 1,
       "etag": "\"d2f5190a7c31\""
     },
     {
-      "file": "oslo-index.parquet",
+      "file": "annotations.gff3",
       "from": "bergen",
       "to": "oslo",
       "size": 12582912,
@@ -97,17 +97,17 @@
     {
       "time": "2026-12-04T09:14:02.011Z",
       "source": "oslo",
-      "text": "INFO  grid=4711  link up 400G/800G carrier detected"
+      "text": "INFO  flowcell=FC0421  lane 1 loaded, 1.2M clusters"
     },
     {
       "time": "2026-12-04T09:14:02.073Z",
       "source": "oslo",
-      "text": "INFO  grid=4711  rtt 14.2ms to eu-north-1"
+      "text": "INFO  flowcell=FC0421  focus 91.4% below spec 96.0%"
     },
     {
       "time": "2026-12-04T09:14:02.135Z",
       "source": "queue",
-      "text": "INFO  q=ingress  accepted 4096 objects window 1MiB"
+      "text": "INFO  q=ingest  accepted 4096 objects window 1MiB"
     },
     {
       "time": "2026-12-04T09:14:02.197Z",
@@ -117,7 +117,7 @@
     {
       "time": "2026-12-04T09:14:02.259Z",
       "source": "oslo",
-      "text": "INFO  grid=4711  queue depth 0 congestion window 4MiB"
+      "text": "INFO  flowcell=FC0421  queue depth 0 congestion window 4MiB"
     },
     {
       "time": "2026-12-04T09:14:02.321Z",
@@ -127,12 +127,12 @@
     {
       "time": "2026-12-04T09:14:02.383Z",
       "source": "scheduler",
-      "text": "INFO  job=copy   chunk 1/48 dispatched size 100KiB"
+      "text": "INFO  job=demux   chunk 1/48 dispatched size 100KiB"
     },
     {
       "time": "2026-12-04T09:14:02.445Z",
       "source": "oslo",
-      "text": "WARN  grid=4711  packet loss 0.041% on the north link"
+      "text": "WARN  flowcell=FC0421  cluster density 1704K/mm2 below spec"
     },
     {
       "time": "2026-12-04T09:14:02.507Z",
@@ -142,7 +142,7 @@
     {
       "time": "2026-12-04T09:14:02.569Z",
       "source": "scheduler",
-      "text": "INFO  job=copy   chunk 2/48 dispatched size 100KiB"
+      "text": "INFO  job=demux   chunk 2/48 dispatched size 100KiB"
     },
     {
       "time": "2026-12-04T09:14:02.631Z",
@@ -152,7 +152,7 @@
     {
       "time": "2026-12-04T09:14:02.693Z",
       "source": "oslo",
-      "text": "INFO  grid=4711  retry 1 scheduled backoff 250ms"
+      "text": "INFO  retry 1 scheduled backoff 250ms"
     },
     {
       "time": "2026-12-04T09:14:02.755Z",
@@ -167,7 +167,7 @@
     {
       "time": "2026-12-04T09:14:02.879Z",
       "source": "scheduler",
-      "text": "INFO  job=copy   chunk 3/48 dispatched size 100KiB"
+      "text": "INFO  job=demux   chunk 3/48 dispatched size 100KiB"
     },
     {
       "time": "2026-12-04T09:14:02.941Z",
@@ -182,7 +182,7 @@
     {
       "time": "2026-12-04T09:14:03.065Z",
       "source": "oslo",
-      "text": "INFO  grid=4711  tls session resumption 1-RTT"
+      "text": "INFO  demux  barcode=ACGTACGT  sample-0421 matched"
     },
     {
       "time": "2026-12-04T09:14:03.127Z",
@@ -197,7 +197,7 @@
     {
       "time": "2026-12-04T09:14:03.251Z",
       "source": "scheduler",
-      "text": "INFO  job=copy   chunk 4/48 dispatched size 100KiB"
+      "text": "INFO  job=demux   chunk 4/48 dispatched size 100KiB"
     },
     {
       "time": "2026-12-04T09:14:03.313Z",
@@ -212,12 +212,12 @@
     {
       "time": "2026-12-04T09:14:03.437Z",
       "source": "oslo",
-      "text": "INFO  grid=4711  retry 1 cleared stream resumed"
+      "text": "INFO  retry 1 cleared stream resumed"
     },
     {
       "time": "2026-12-04T09:14:03.499Z",
       "source": "scheduler",
-      "text": "INFO  job=copy   chunk 5/48 dispatched size 100KiB"
+      "text": "INFO  job=demux   chunk 5/48 dispatched size 100KiB"
     },
     {
       "time": "2026-12-04T09:14:03.561Z",
@@ -232,12 +232,12 @@
     {
       "time": "2026-12-04T09:14:03.685Z",
       "source": "oslo",
-      "text": "INFO  grid=4711  checksum sha256 rolling"
+      "text": "INFO  checksum sha256 rolling"
     },
     {
       "time": "2026-12-04T09:14:03.747Z",
       "source": "scheduler",
-      "text": "INFO  job=copy   chunk 6/48 dispatched size 100KiB"
+      "text": "INFO  job=demux   chunk 6/48 dispatched size 100KiB"
     },
     {
       "time": "2026-12-04T09:14:03.809Z",
@@ -257,7 +257,7 @@
     {
       "time": "2026-12-04T09:14:03.995Z",
       "source": "scheduler",
-      "text": "INFO  job=copy   chunk 7/48 dispatched size 100KiB"
+      "text": "INFO  job=demux   chunk 7/48 dispatched size 100KiB"
     },
     {
       "time": "2026-12-04T09:14:04.057Z",
@@ -267,7 +267,7 @@
     {
       "time": "2026-12-04T09:14:04.119Z",
       "source": "oslo",
-      "text": "INFO  grid=4711  cpu 34% gc pause 2ms"
+      "text": "INFO  flowcell=FC0421  cpu 34% gc pause 2ms"
     },
     {
       "time": "2026-12-04T09:14:04.181Z",
@@ -277,7 +277,7 @@
     {
       "time": "2026-12-04T09:14:04.243Z",
       "source": "scheduler",
-      "text": "INFO  job=copy   chunk 8/48 dispatched size 100KiB"
+      "text": "INFO  job=demux   chunk 8/48 dispatched size 100KiB"
     },
     {
       "time": "2026-12-04T09:14:04.305Z",
@@ -292,7 +292,7 @@
     {
       "time": "2026-12-04T09:14:04.429Z",
       "source": "scheduler",
-      "text": "INFO  job=copy   chunk 9/48 dispatched size 100KiB"
+      "text": "INFO  job=demux   chunk 9/48 dispatched size 100KiB"
     },
     {
       "time": "2026-12-04T09:14:04.491Z",
@@ -302,12 +302,12 @@
     {
       "time": "2026-12-04T09:14:04.553Z",
       "source": "oslo",
-      "text": "INFO  grid=4711  all chunks acknowledged"
+      "text": "INFO  flowcell=FC0421  all clusters imaged"
     },
     {
       "time": "2026-12-04T09:14:04.615Z",
       "source": "scheduler",
-      "text": "INFO  job=copy   manifest.csv transferred in 2.4s"
+      "text": "INFO  job=demux   sample-0421 transferred in 2.4s"
     },
     {
       "time": "2026-12-04T09:14:04.677Z",
@@ -317,7 +317,7 @@
     {
       "time": "2026-12-04T09:14:04.739Z",
       "source": "scheduler",
-      "text": "INFO  job=copy   retry 2 scheduled backoff 500ms"
+      "text": "INFO  job=demux   retry 2 scheduled backoff 500ms"
     },
     {
       "time": "2026-12-04T09:14:04.801Z",
@@ -327,7 +327,7 @@
     {
       "time": "2026-12-04T09:14:04.863Z",
       "source": "oslo",
-      "text": "INFO  grid=4711  retry 2 cleared stream resumed"
+      "text": "INFO  retry 2 cleared stream resumed"
     },
     {
       "time": "2026-12-04T09:14:04.925Z",
@@ -337,7 +337,7 @@
     {
       "time": "2026-12-04T09:14:04.987Z",
       "source": "scheduler",
-      "text": "INFO  job=copy   chunk 10/48 dispatched size 100KiB"
+      "text": "INFO  job=demux   chunk 10/48 dispatched size 100KiB"
     },
     {
       "time": "2026-12-04T09:14:05.049Z",
@@ -352,106 +352,106 @@
     {
       "time": "2026-12-04T09:14:05.173Z",
       "source": "bergen",
-      "text": "INFO  grid=2255  index rebuilt in 1.2s"
+      "text": "INFO  index rebuilt in 1.2s"
     },
     {
       "time": "2026-12-04T09:14:05.235Z",
       "source": "scheduler",
-      "text": "INFO  job=copy   chunk 11/48 dispatched size 100KiB"
+      "text": "INFO  job=demux   chunk 11/48 dispatched size 100KiB"
     },
     {
       "time": "2026-12-04T09:14:05.297Z",
       "source": "oslo",
-      "text": "INFO  grid=4711  link idle next object queued"
+      "text": "INFO  flowcell=FC0421  lane 1 complete, next lane queued"
     }
   ],
   "tree": [
     {
-      "path": "manifest.csv",
+      "path": "sample-sheet.csv",
       "kind": "file",
       "size": 4812390,
       "children": 0
     },
     {
-      "path": "telemetry-2026-12-04.log",
-      "kind": "file",
-      "size": 18233776,
-      "children": 0
-    },
-    {
-      "path": "inventory.parquet",
-      "kind": "file",
-      "size": 137904512,
-      "children": 0
-    },
-    {
-      "path": "facility-report.pdf",
-      "kind": "file",
-      "size": 2204160,
-      "children": 0
-    },
-    {
-      "path": "sensor-grid-2026-11-30.parquet",
+      "path": "sample-0421_S1_L001_R1_001.fastq",
       "kind": "file",
       "size": 51380224,
       "children": 0
     },
     {
-      "path": "oslo-index.parquet",
-      "kind": "file",
-      "size": 12582912,
-      "children": 0
-    },
-    {
-      "path": "reports/",
-      "kind": "dir",
-      "size": 0,
-      "children": 3
-    },
-    {
-      "path": "reports/2026/",
-      "kind": "dir",
-      "size": 0,
-      "children": 3
-    },
-    {
-      "path": "reports/2026/december/",
-      "kind": "dir",
-      "size": 0,
-      "children": 3
-    },
-    {
-      "path": "reports/2026/december/facility-report.pdf",
-      "kind": "file",
-      "size": 2204160,
-      "children": 0
-    },
-    {
-      "path": "reports/2026/december/manifest.csv",
-      "kind": "file",
-      "size": 4812390,
-      "children": 0
-    },
-    {
-      "path": "reports/2026/december/checksums.sha256",
-      "kind": "file",
-      "size": 4096,
-      "children": 0
-    },
-    {
-      "path": "reports/2026/november/",
-      "kind": "dir",
-      "size": 0,
-      "children": 2
-    },
-    {
-      "path": "reports/2026/november/inventory.parquet",
+      "path": "sample-0421.bam",
       "kind": "file",
       "size": 137904512,
       "children": 0
     },
     {
-      "path": "reports/2026/summary.md",
+      "path": "sample-0422.vcf.gz",
+      "kind": "file",
+      "size": 2204160,
+      "children": 0
+    },
+    {
+      "path": "reference.fasta.gz",
+      "kind": "file",
+      "size": 18233776,
+      "children": 0
+    },
+    {
+      "path": "annotations.gff3",
+      "kind": "file",
+      "size": 12582912,
+      "children": 0
+    },
+    {
+      "path": "qc/",
+      "kind": "dir",
+      "size": 0,
+      "children": 3
+    },
+    {
+      "path": "qc/2026/",
+      "kind": "dir",
+      "size": 0,
+      "children": 3
+    },
+    {
+      "path": "qc/2026/december/",
+      "kind": "dir",
+      "size": 0,
+      "children": 3
+    },
+    {
+      "path": "qc/2026/december/multiqc-report.html",
+      "kind": "file",
+      "size": 2204160,
+      "children": 0
+    },
+    {
+      "path": "qc/2026/december/sample-sheet.csv",
+      "kind": "file",
+      "size": 4812390,
+      "children": 0
+    },
+    {
+      "path": "qc/2026/december/checksums.sha256",
+      "kind": "file",
+      "size": 4096,
+      "children": 0
+    },
+    {
+      "path": "qc/2026/november/",
+      "kind": "dir",
+      "size": 0,
+      "children": 2
+    },
+    {
+      "path": "qc/2026/november/alignment.bam",
+      "kind": "file",
+      "size": 137904512,
+      "children": 0
+    },
+    {
+      "path": "qc/2026/summary.md",
       "kind": "file",
       "size": 31840,
       "children": 0
@@ -463,25 +463,25 @@
       "children": 4
     },
     {
-      "path": "raw/telemetry/",
+      "path": "raw/reads/",
       "kind": "dir",
       "size": 0,
       "children": 2
     },
     {
-      "path": "raw/telemetry/2026-12-04.log",
-      "kind": "file",
-      "size": 18233776,
-      "children": 0
-    },
-    {
-      "path": "raw/telemetry/2026-12-03.log",
+      "path": "raw/reads/sample-0422_S1_L001_R1_001.fastq",
       "kind": "file",
       "size": 17884112,
       "children": 0
     },
     {
-      "path": "raw/inventory.parquet",
+      "path": "raw/reads/sample-0422_S1_L001_R2_001.fastq",
+      "kind": "file",
+      "size": 17922496,
+      "children": 0
+    },
+    {
+      "path": "raw/alignment.bam",
       "kind": "file",
       "size": 137904512,
       "children": 0
@@ -493,7 +493,7 @@
       "children": 0
     },
     {
-      "path": "raw/quarterly report.txt",
+      "path": "raw/sequencing notes.txt",
       "kind": "file",
       "size": 25690,
       "children": 0
@@ -505,7 +505,7 @@
       "children": 3
     },
     {
-      "path": "meta/manifest.json",
+      "path": "meta/sample-sheet.json",
       "kind": "file",
       "size": 12288,
       "children": 0
@@ -535,13 +535,13 @@
       "children": 2
     },
     {
-      "path": "archive/2025/manifest.csv",
+      "path": "archive/2025/sample-sheet.csv",
       "kind": "file",
       "size": 4291072,
       "children": 0
     },
     {
-      "path": "archive/2025/inventory.parquet",
+      "path": "archive/2025/alignment.bam",
       "kind": "file",
       "size": 131072000,
       "children": 0
@@ -559,14 +559,14 @@
       "children": 1
     },
     {
-      "path": "incoming/pending/sensor-grid-2026-11-30.parquet",
+      "path": "incoming/pending/annotations.gff3",
       "kind": "file",
-      "size": 51380224,
+      "size": 12582912,
       "children": 0
     }
   ],
   "files": {
-    "gateway-telemetry.log": "2026-12-04T09:14:02.011Z  oslo           INFO  grid=4711  link up 400G/800G carrier detected\n2026-12-04T09:14:02.073Z  oslo           INFO  grid=4711  rtt 14.2ms to eu-north-1\n2026-12-04T09:14:02.135Z  queue          INFO  q=ingress  accepted 4096 objects window 1MiB\n2026-12-04T09:14:02.197Z  auth           INFO  auth=sigv4  handshake ok key rotated ttl 900s\n2026-12-04T09:14:02.259Z  oslo           INFO  grid=4711  queue depth 0 congestion window 4MiB\n2026-12-04T09:14:02.321Z  netmon         INFO  net=oslo-01  ingress 812MiB/s egress 806MiB/s\n2026-12-04T09:14:02.383Z  scheduler      INFO  job=copy   chunk 1/48 dispatched size 100KiB\n2026-12-04T09:14:02.445Z  oslo           WARN  grid=4711  packet loss 0.041% on the north link\n2026-12-04T09:14:02.507Z  skien          INFO  grid=8802  coldstore write headroom 71%\n2026-12-04T09:14:02.569Z  scheduler      INFO  job=copy   chunk 2/48 dispatched size 100KiB\n2026-12-04T09:14:02.631Z  netmon         INFO  net=oslo-01  rtt 14.9ms jitter 0.4ms loss 0.004%\n2026-12-04T09:14:02.693Z  oslo           INFO  grid=4711  retry 1 scheduled backoff 250ms\n2026-12-04T09:14:02.755Z  skien          INFO  grid=8802  object lock engaged retention 30d\n2026-12-04T09:14:02.817Z  skien          INFO  grid=8802  multipart upload initiated parts 48\n2026-12-04T09:14:02.879Z  scheduler      INFO  job=copy   chunk 3/48 dispatched size 100KiB\n2026-12-04T09:14:02.941Z  netmon         INFO  net=oslo-01  ingress 798MiB/s egress 790MiB/s\n2026-12-04T09:14:03.003Z  auth           INFO  auth=sigv4  token refreshed ttl 900s\n2026-12-04T09:14:03.065Z  oslo           INFO  grid=4711  tls session resumption 1-RTT\n2026-12-04T09:14:03.127Z  tromsø         INFO  grid=3357  gateway accepting inbound connections\n2026-12-04T09:14:03.189Z  tromsø         INFO  grid=3357  rtt 58ms to eu-north-1 wan accel on\n2026-12-04T09:14:03.251Z  scheduler      INFO  job=copy   chunk 4/48 dispatched size 100KiB\n2026-12-04T09:14:03.313Z  netmon         INFO  net=oslo-01  retransmit window opened 1 packet\n2026-12-04T09:14:03.375Z  bergen         INFO  grid=2255  disk io wait 3.1ms queue 0\n2026-12-04T09:14:03.437Z  oslo           INFO  grid=4711  retry 1 cleared stream resumed\n2026-12-04T09:14:03.499Z  scheduler      INFO  job=copy   chunk 5/48 dispatched size 100KiB\n2026-12-04T09:14:03.561Z  skien          INFO  grid=8802  part 1 accepted etag pending\n2026-12-04T09:14:03.623Z  netmon         INFO  net=oslo-01  ingress 806MiB/s egress 811MiB/s\n2026-12-04T09:14:03.685Z  oslo           INFO  grid=4711  checksum sha256 rolling\n2026-12-04T09:14:03.747Z  scheduler      INFO  job=copy   chunk 6/48 dispatched size 100KiB\n2026-12-04T09:14:03.809Z  skien          INFO  grid=8802  part 2 accepted etag pending\n2026-12-04T09:14:03.871Z  netmon         INFO  net=oslo-01  throughput 1.9GiB/s window 4MiB\n2026-12-04T09:14:03.933Z  tromsø         WARN  grid=3357  rate limit 8.4GiB/s approached\n2026-12-04T09:14:03.995Z  scheduler      INFO  job=copy   chunk 7/48 dispatched size 100KiB\n2026-12-04T09:14:04.057Z  trondheim      INFO  grid=6401  sensor ring buffer 88% full\n2026-12-04T09:14:04.119Z  oslo           INFO  grid=4711  cpu 34% gc pause 2ms\n2026-12-04T09:14:04.181Z  netmon         INFO  net=oslo-01  ingress 800MiB/s egress 797MiB/s\n2026-12-04T09:14:04.243Z  scheduler      INFO  job=copy   chunk 8/48 dispatched size 100KiB\n2026-12-04T09:14:04.305Z  bergen         INFO  grid=2255  draining bucket 0 pending\n2026-12-04T09:14:04.367Z  tromsø         INFO  grid=3357  multipart complete parts 96 etag pending\n2026-12-04T09:14:04.429Z  scheduler      INFO  job=copy   chunk 9/48 dispatched size 100KiB\n2026-12-04T09:14:04.491Z  netmon         INFO  net=oslo-01  rtt 14.1ms jitter 0.3ms loss 0.002%\n2026-12-04T09:14:04.553Z  oslo           INFO  grid=4711  all chunks acknowledged\n2026-12-04T09:14:04.615Z  scheduler      INFO  job=copy   manifest.csv transferred in 2.4s\n2026-12-04T09:14:04.677Z  trondheim      ERROR grid=6401  sensor grid=6401 dropped 3 packets\n2026-12-04T09:14:04.739Z  scheduler      INFO  job=copy   retry 2 scheduled backoff 500ms\n2026-12-04T09:14:04.801Z  netmon         INFO  net=oslo-01  ingress 803MiB/s egress 799MiB/s\n2026-12-04T09:14:04.863Z  oslo           INFO  grid=4711  retry 2 cleared stream resumed\n2026-12-04T09:14:04.925Z  skien          INFO  grid=8802  object stored tier cold\n2026-12-04T09:14:04.987Z  scheduler      INFO  job=copy   chunk 10/48 dispatched size 100KiB\n2026-12-04T09:14:05.049Z  tromsø         INFO  grid=3357  wan accelerator engaged loss 0%\n2026-12-04T09:14:05.111Z  netmon         INFO  net=oslo-01  checksum sha256 verified\n2026-12-04T09:14:05.173Z  bergen         INFO  grid=2255  index rebuilt in 1.2s\n2026-12-04T09:14:05.235Z  scheduler      INFO  job=copy   chunk 11/48 dispatched size 100KiB\n2026-12-04T09:14:05.297Z  oslo           INFO  grid=4711  link idle next object queued\n",
-    "manifest.csv": "object,facility,size_bytes,checksum,etag\nmanifest.csv,bergen,4812390,9c1f4b2ae7d0,6f3ad91c0e5b\ntelemetry-2026-12-04.log,bergen,18233776,41ab77c9e210,b18c7e44a902\ninventory.parquet,oslo,137904512,7de2035fb9a1,0fd3ab7719ce\nfacility-report.pdf,oslo,2204160,5c8a1d09fb43,ae71b0c94f28\nsensor-grid-2026-11-30.parquet,bergen,51380224,c4e8a017bb52,d2f5190a7c31\noslo-index.parquet,oslo,12582912,19f8c5a3d0e7,7b21e0f4c93a\n"
+    "run.log": "2026-12-04T09:14:02.011Z  oslo           INFO  flowcell=FC0421  lane 1 loaded, 1.2M clusters\n2026-12-04T09:14:02.073Z  oslo           INFO  flowcell=FC0421  focus 91.4% below spec 96.0%\n2026-12-04T09:14:02.135Z  queue          INFO  q=ingest  accepted 4096 objects window 1MiB\n2026-12-04T09:14:02.197Z  auth           INFO  auth=sigv4  handshake ok key rotated ttl 900s\n2026-12-04T09:14:02.259Z  oslo           INFO  flowcell=FC0421  queue depth 0 congestion window 4MiB\n2026-12-04T09:14:02.321Z  netmon         INFO  net=oslo-01  ingress 812MiB/s egress 806MiB/s\n2026-12-04T09:14:02.383Z  scheduler      INFO  job=demux   chunk 1/48 dispatched size 100KiB\n2026-12-04T09:14:02.445Z  oslo           WARN  flowcell=FC0421  cluster density 1704K/mm2 below spec\n2026-12-04T09:14:02.507Z  skien          INFO  grid=8802  coldstore write headroom 71%\n2026-12-04T09:14:02.569Z  scheduler      INFO  job=demux   chunk 2/48 dispatched size 100KiB\n2026-12-04T09:14:02.631Z  netmon         INFO  net=oslo-01  rtt 14.9ms jitter 0.4ms loss 0.004%\n2026-12-04T09:14:02.693Z  oslo           INFO  retry 1 scheduled backoff 250ms\n2026-12-04T09:14:02.755Z  skien          INFO  grid=8802  object lock engaged retention 30d\n2026-12-04T09:14:02.817Z  skien          INFO  grid=8802  multipart upload initiated parts 48\n2026-12-04T09:14:02.879Z  scheduler      INFO  job=demux   chunk 3/48 dispatched size 100KiB\n2026-12-04T09:14:02.941Z  netmon         INFO  net=oslo-01  ingress 798MiB/s egress 790MiB/s\n2026-12-04T09:14:03.003Z  auth           INFO  auth=sigv4  token refreshed ttl 900s\n2026-12-04T09:14:03.065Z  oslo           INFO  demux  barcode=ACGTACGT  sample-0421 matched\n2026-12-04T09:14:03.127Z  tromsø         INFO  grid=3357  gateway accepting inbound connections\n2026-12-04T09:14:03.189Z  tromsø         INFO  grid=3357  rtt 58ms to eu-north-1 wan accel on\n2026-12-04T09:14:03.251Z  scheduler      INFO  job=demux   chunk 4/48 dispatched size 100KiB\n2026-12-04T09:14:03.313Z  netmon         INFO  net=oslo-01  retransmit window opened 1 packet\n2026-12-04T09:14:03.375Z  bergen         INFO  grid=2255  disk io wait 3.1ms queue 0\n2026-12-04T09:14:03.437Z  oslo           INFO  retry 1 cleared stream resumed\n2026-12-04T09:14:03.499Z  scheduler      INFO  job=demux   chunk 5/48 dispatched size 100KiB\n2026-12-04T09:14:03.561Z  skien          INFO  grid=8802  part 1 accepted etag pending\n2026-12-04T09:14:03.623Z  netmon         INFO  net=oslo-01  ingress 806MiB/s egress 811MiB/s\n2026-12-04T09:14:03.685Z  oslo           INFO  checksum sha256 rolling\n2026-12-04T09:14:03.747Z  scheduler      INFO  job=demux   chunk 6/48 dispatched size 100KiB\n2026-12-04T09:14:03.809Z  skien          INFO  grid=8802  part 2 accepted etag pending\n2026-12-04T09:14:03.871Z  netmon         INFO  net=oslo-01  throughput 1.9GiB/s window 4MiB\n2026-12-04T09:14:03.933Z  tromsø         WARN  grid=3357  rate limit 8.4GiB/s approached\n2026-12-04T09:14:03.995Z  scheduler      INFO  job=demux   chunk 7/48 dispatched size 100KiB\n2026-12-04T09:14:04.057Z  trondheim      INFO  grid=6401  sensor ring buffer 88% full\n2026-12-04T09:14:04.119Z  oslo           INFO  flowcell=FC0421  cpu 34% gc pause 2ms\n2026-12-04T09:14:04.181Z  netmon         INFO  net=oslo-01  ingress 800MiB/s egress 797MiB/s\n2026-12-04T09:14:04.243Z  scheduler      INFO  job=demux   chunk 8/48 dispatched size 100KiB\n2026-12-04T09:14:04.305Z  bergen         INFO  grid=2255  draining bucket 0 pending\n2026-12-04T09:14:04.367Z  tromsø         INFO  grid=3357  multipart complete parts 96 etag pending\n2026-12-04T09:14:04.429Z  scheduler      INFO  job=demux   chunk 9/48 dispatched size 100KiB\n2026-12-04T09:14:04.491Z  netmon         INFO  net=oslo-01  rtt 14.1ms jitter 0.3ms loss 0.002%\n2026-12-04T09:14:04.553Z  oslo           INFO  flowcell=FC0421  all clusters imaged\n2026-12-04T09:14:04.615Z  scheduler      INFO  job=demux   sample-0421 transferred in 2.4s\n2026-12-04T09:14:04.677Z  trondheim      ERROR grid=6401  sensor grid=6401 dropped 3 packets\n2026-12-04T09:14:04.739Z  scheduler      INFO  job=demux   retry 2 scheduled backoff 500ms\n2026-12-04T09:14:04.801Z  netmon         INFO  net=oslo-01  ingress 803MiB/s egress 799MiB/s\n2026-12-04T09:14:04.863Z  oslo           INFO  retry 2 cleared stream resumed\n2026-12-04T09:14:04.925Z  skien          INFO  grid=8802  object stored tier cold\n2026-12-04T09:14:04.987Z  scheduler      INFO  job=demux   chunk 10/48 dispatched size 100KiB\n2026-12-04T09:14:05.049Z  tromsø         INFO  grid=3357  wan accelerator engaged loss 0%\n2026-12-04T09:14:05.111Z  netmon         INFO  net=oslo-01  checksum sha256 verified\n2026-12-04T09:14:05.173Z  bergen         INFO  index rebuilt in 1.2s\n2026-12-04T09:14:05.235Z  scheduler      INFO  job=demux   chunk 11/48 dispatched size 100KiB\n2026-12-04T09:14:05.297Z  oslo           INFO  flowcell=FC0421  lane 1 complete, next lane queued\n",
+    "sample-sheet.csv": "sample,facility,size_bytes,checksum,etag\nsample-0421,bergen,4812390,9c1f4b2ae7d0,6f3ad91c0e5b\nsample-0422,bergen,18233776,41ab77c9e210,b18c7e44a902\nsample-0421,oslo,137904512,7de2035fb9a1,0fd3ab7719ce\nsample-0422,oslo,2204160,5c8a1d09fb43,ae71b0c94f28\nreference,bergen,51380224,c4e8a017bb52,d2f5190a7c31\nannotations,oslo,12582912,19f8c5a3d0e7,7b21e0f4c93a\n"
   }
 }

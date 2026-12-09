@@ -148,7 +148,7 @@ type sceneCaption struct {
 
 // showCaptions are the captions of the scenes of the show.
 var showCaptions = []sceneCaption{
-	{"copying a manifest between two facilities"},
+	{"copying a sequencing run between two facilities"},
 	{"reading a file back out of the object store"},
 	{"listing the directory tree"},
 	{"assembling a molecule from the files that were moved"},

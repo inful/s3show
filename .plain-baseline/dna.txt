@@ -3,29 +3,29 @@
     assembling a molecule from 6 files
     each checksum is decoded into bases, and the bases pair up into a molecule
 
-    pipeline: reading manifest.csv from bergen
+    pipeline: reading sample-sheet.csv from bergen
     pipeline: verified sha256:9c1f4b2ae7d0, decoded 24 bases
-    > manifest.csv
+    >sample-sheet 24 bp
     GCTAACTTCAGTAGGGTGCTTCAA
-    pipeline: reading telemetry-2026-12-04.log from bergen
+    pipeline: reading sample-0421_S1_L001_R1_001.fastq from bergen
     pipeline: verified sha256:41ab77c9e210, decoded 24 bases
-    > telemetry-2026-12-04.log
+    >sample-0421_S1_L001_R1_001 24 bp
     CAACGGGTCTCTTAGCTGAGACAA
-    pipeline: reading inventory.parquet from oslo
+    pipeline: reading sample-0421.bam from oslo
     pipeline: verified sha256:7de2035fb9a1, decoded 24 bases
-    > inventory.parquet
+    >sample-0421 24 bp
     CTTCTGAGAAATCCTTGTGCGGAC
-    pipeline: reading facility-report.pdf from oslo
+    pipeline: reading sample-0422.vcf.gz from oslo
     pipeline: verified sha256:5c8a1d09fb43, decoded 24 bases
-    > facility-report.pdf
+    >sample-0422 24 bp
     CCTAGAGGACTCAAGCTTGTCAAT
-    pipeline: reading sensor-grid-2026-11-30.parquet from bergen
+    pipeline: reading reference.fasta.gz from bergen
     pipeline: verified sha256:c4e8a017bb52, decoded 24 bases
-    > sensor-grid-2026-11-30.parquet
+    >reference 24 bp
     TACATGGAGGAAACCTGTGTCCAG
-    pipeline: reading oslo-index.parquet from oslo
+    pipeline: reading annotations.gff3 from oslo
     pipeline: verified sha256:19f8c5a3d0e7, decoded 24 bases
-    > oslo-index.parquet
+    >annotations 24 bp
     ACGCTTGATACCGGATTCAATGCT
     dna: 6 files read, 144 bases assembled
 

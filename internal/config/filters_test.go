@@ -125,7 +125,7 @@ func TestTheFiltersDoNotChangeTheOriginal(t *testing.T) {
 	before := len(s.Transfers)
 	s.RestrictFrom("oslo")
 	s.RestrictTo("bergen")
-	s.RestrictFile("manifest.csv")
+	s.RestrictFile("sample-sheet.csv")
 	if len(s.Transfers) != before {
 		t.Errorf("the original holds %d transfers, want %d", len(s.Transfers), before)
 	}

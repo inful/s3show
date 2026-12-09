@@ -11,6 +11,10 @@ a real remote.
 The simulated scenes need **no rclone, no S3 credentials and no network**. The
 live commands run the real thing.
 
+The files that move are the artefacts of a sequencing run — a sample sheet,
+raw reads, an alignment, a variant call set, a reference and its annotations —
+so the show reads as the pipeline that moves a run between sites.
+
 ## Requirements
 
 - Go 1.24 or newer to build.
@@ -175,6 +179,9 @@ complement: A pairs with T, and C pairs with G. The molecule grows on the
 left while the pipeline runs on the right, and the output it prints is the
 same sequence the picture is drawn from.
 
+The pipeline prints its output the way a sequencer does: a FASTA record per
+file, the name of the record and its length, then the bases.
+
 The molecule is drawn as a horizontal duplex. Each file is one row, so the
 bases of a file stay together and the row a file made is the row it is seen
 in:
@@ -216,14 +223,14 @@ in the plain transcript:
 
 ```
   bergen -> oslo
-      inventory.parquet         [##########]  18.1 MiB/s  eta 0.0s  ..*==%**@#
+      sample-0421.bam           [##########]  18.1 MiB/s  eta 0.0s  ..*==%**@#
 ```
 
 (In the animated view the same row is drawn with the block characters `█` and
 `░` for the bar, and the file name and route are elided with `...` when they
 do not fit, never cut mid-word. In the plain transcript the route sits on
 its own line above the file row, and a long name is elided the same way, so
-`sensor-grid-2026-11-3...` is how a long file name appears there. The plain
+`sample-0421_S1_L001_...` is how a long file name appears there. The plain
 transcript's own log lines are elided harder still — they are frozen against
 the baseline, so a route in one of them can read `oslo -> trondheim`.)
 
@@ -322,7 +329,7 @@ transfer is rejected by name, so a broken hand edit cannot pass silently.
 
 ```sh
 $ ./s3show show --config broken.json
-s3show: scenario file broken.json: transfer "manifest.csv" starts at the unknown facility "atlantis"
+s3show: scenario file broken.json: transfer "sample-0421.bam" starts at the unknown facility "atlantis"
 ```
 
 ## Live mode
@@ -380,8 +387,8 @@ terminal. The layout follows the window size and is correct at 80x24 and at
 ./s3show show                          # the full show
 ./s3show demo --speed 2                # twice as fast
 ./s3show copy --from bergen --to oslo --plain
-./s3show cat --file manifest.csv --plain
-./s3show tree --dir reports/ --plain
+./s3show cat --file sample-sheet.csv --plain
+./s3show tree --dir qc/ --plain
 ./s3show dna --plain
 ./s3show --capture /tmp/s3show-demo.txt show
 ./s3show live listremotes

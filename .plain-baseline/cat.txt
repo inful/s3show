@@ -1,14 +1,14 @@
 
 === CAT SCENE ===
-    streaming manifest.csv from oslo
+    streaming sample-sheet.csv from oslo
     telemetry arrives character by character
 
-    object,facility,size_bytes,checksum,etag
-    manifest.csv,bergen,4812390,9c1f4b2ae7d0,6f3ad91c0e5b
-    telemetry-2026-12-04.log,bergen,18233776,41ab77c9e210,b18c7e44a902
-    inventory.parquet,oslo,137904512,7de2035fb9a1,0fd3ab7719ce
-    facility-report.pdf,oslo,2204160,5c8a1d09fb43,ae71b0c94f28
-    sensor-grid-2026-11-30.parquet,bergen,51380224,c4e8a017bb52,d2f5190a7c31
-    oslo-index.parquet,oslo,12582912,19f8c5a3d0e7,7b21e0f4c93a
-    cat: manifest.csv streamed, 7 lines
+    sample,facility,size_bytes,checksum,etag
+    sample-0421,bergen,4812390,9c1f4b2ae7d0,6f3ad91c0e5b
+    sample-0422,bergen,18233776,41ab77c9e210,b18c7e44a902
+    sample-0421,oslo,137904512,7de2035fb9a1,0fd3ab7719ce
+    sample-0422,oslo,2204160,5c8a1d09fb43,ae71b0c94f28
+    reference,bergen,51380224,c4e8a017bb52,d2f5190a7c31
+    annotations,oslo,12582912,19f8c5a3d0e7,7b21e0f4c93a
+    cat: sample-sheet.csv streamed, 7 lines
 

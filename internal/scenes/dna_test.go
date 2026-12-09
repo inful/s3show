@@ -89,6 +89,28 @@ func TestDNAFilesCoverEveryTransfer(t *testing.T) {
 	}
 }
 
+// TestTheRecordIsNamedAfterWhatItHolds proves the sequence is named the
+// way a FASTA record is named: after the sample, not after the file.
+//
+// The extension is not part of the name, because a record is named after
+// what it holds rather than after the file it came from.
+func TestTheRecordIsNamedAfterWhatItHolds(t *testing.T) {
+	cases := map[string]string{
+		"sample-0421.bam":                  "sample-0421",
+		"sample-0422.vcf.gz":               "sample-0422",
+		"reference.fasta.gz":               "reference",
+		"sample-0421_S1_L001_R1_001.fastq": "sample-0421_S1_L001_R1_001",
+		"annotations.gff3":                 "annotations",
+		"noextension":                      "noextension",
+	}
+	for file, want := range cases {
+		f := DNAFile{Name: file}
+		if got := f.Record(); got != want {
+			t.Errorf("the record of %q is %q, want %q", file, got, want)
+		}
+	}
+}
+
 // TestDNASceneReachesTheDoneState proves the pipeline finishes and says
 // what it built.
 func TestDNASceneReachesTheDoneState(t *testing.T) {
@@ -125,19 +147,19 @@ func TestDNASceneReportsEveryFile(t *testing.T) {
 	for i := 0; i < 5000 && !sim.Done(); i++ {
 		out = append(out, sim.Advance(120)...)
 	}
-	// Every file is announced and its sequence is printed.
+	// Every file is announced and its record is printed.
 	printed := map[string]bool{}
 	for _, e := range out {
 		if e.Kind != EventLog {
 			continue
 		}
-		if strings.HasPrefix(e.Detail, "> ") {
-			printed[strings.TrimPrefix(e.Detail, "> ")] = true
+		if strings.HasPrefix(e.Detail, ">") {
+			printed[strings.Fields(strings.TrimPrefix(e.Detail, ">"))[0]] = true
 		}
 	}
 	for _, f := range DNAFiles(scen) {
-		if !printed[f.Name] {
-			t.Errorf("the file %q was never announced", f.Name)
+		if !printed[f.Record()] {
+			t.Errorf("the record %q was never printed", f.Record())
 		}
 	}
 }

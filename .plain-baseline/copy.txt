@@ -20,833 +20,833 @@
                                                             o\\\\--////o        
                                                                  oo             
   oslo -> bergen                          
-      manifest.csv              [##########]   1.7 MiB/s  eta 0.0s  @.........
+      sample-sheet.csv          [##########]   1.7 MiB/s  eta 0.0s  @.........
   oslo -> bergen                          
-      telemetry-2026-12-04.log  [##########]   5.7 MiB/s  eta 0.0s  @.........
+      sample-0421_S1_L001_R...  [##########]  11.5 MiB/s  eta 0.0s  .-#++@#+++
   bergen -> oslo                          
-      inventory.parquet         [##########]  18.1 MiB/s  eta 0.0s  ..*==%**@#
+      sample-0421.bam           [##########]  18.1 MiB/s  eta 0.0s  ..*==%**@#
   bergen -> oslo                          
-      facility-report.pdf       [##########]  831.8 KiB/s  eta 0.0s  @.........
+      sample-0422.vcf.gz        [##########]  831.8 KiB/s  eta 0.0s  @.........
   oslo -> bergen                          
-      sensor-grid-2026-11-3...  [##########]  11.5 MiB/s  eta 0.0s  .-#++@#+++
+      reference.fasta.gz        [##########]   5.7 MiB/s  eta 0.0s  @.........
   bergen -> oslo                          
-      oslo-index.parquet        [##########]   4.1 MiB/s  eta 0.0s  .@@@@@@@@@
+      annotations.gff3          [##########]   4.1 MiB/s  eta 0.0s  .@@@@@@@@@
 
     copy: opening session to the object stores
-    copy: manifest.csv -> bergen  oslo -> bergen  (oslo rtt 14ms 40 Gbps, bergen
-    copy: telemetry-2026-12-04.log -> bergen  oslo -> bergen  (oslo rtt 14ms 40 
-    copy: inventory.parquet -> oslo  bergen -> oslo  (bergen rtt 31ms 10 Gbps, o
-    copy: facility-report.pdf -> oslo  bergen -> oslo  (bergen rtt 31ms 10 Gbps,
-    copy: sensor-grid-2026-11-30.parquet -> bergen  oslo -> bergen  (oslo rtt 14
-    copy: oslo-index.parquet -> oslo  bergen -> oslo  (bergen rtt 31ms 10 Gbps, 
-    copy: manifest.csv queued, 48 chunks, 4.6 MiB
-    chunk 1/48 of manifest.csv failed, retry 1 in 250ms
-    copy: telemetry-2026-12-04.log queued, 96 chunks, 17.4 MiB
-    chunk 1/96 of telemetry-2026-12-04.log failed, retry 1 in 250ms
-    copy: inventory.parquet queued, 128 chunks, 131.5 MiB
-    chunk 1/128 acknowledged for inventory.parquet
+    copy: sample-sheet.csv -> bergen  oslo -> bergen  (oslo rtt 14ms 40 Gbps, be
+    copy: sample-0421_S1_L001_R1_001.fastq -> bergen  oslo -> bergen  (oslo rtt 
+    copy: sample-0421.bam -> oslo  bergen -> oslo  (bergen rtt 31ms 10 Gbps, osl
+    copy: sample-0422.vcf.gz -> oslo  bergen -> oslo  (bergen rtt 31ms 10 Gbps, 
+    copy: reference.fasta.gz -> bergen  oslo -> bergen  (oslo rtt 14ms 40 Gbps, 
+    copy: annotations.gff3 -> oslo  bergen -> oslo  (bergen rtt 31ms 10 Gbps, os
+    copy: sample-sheet.csv queued, 48 chunks, 4.6 MiB
+    chunk 1/48 of sample-sheet.csv failed, retry 1 in 250ms
+    copy: sample-0421_S1_L001_R1_001.fastq queued, 64 chunks, 49.0 MiB
+    chunk 1/64 of sample-0421_S1_L001_R1_001.fastq failed, retry 1 in 250ms
+    copy: sample-0421.bam queued, 128 chunks, 131.5 MiB
+    chunk 1/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 1  1.0 MiB
-    chunk 2/128 acknowledged for inventory.parquet
+    chunk 2/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 2  1.0 MiB
-    chunk 3/128 acknowledged for inventory.parquet
+    chunk 3/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 3  1.0 MiB
-    copy: facility-report.pdf queued, 24 chunks, 2.1 MiB
-    chunk 1/24 of facility-report.pdf failed, retry 1 in 250ms
-    copy: sensor-grid-2026-11-30.parquet queued, 64 chunks, 49.0 MiB
-    chunk 1/64 of sensor-grid-2026-11-30.parquet failed, retry 1 in 250ms
-    copy: oslo-index.parquet queued, 32 chunks, 12.0 MiB
-    chunk 1/32 acknowledged for oslo-index.parquet
+    copy: sample-0422.vcf.gz queued, 24 chunks, 2.1 MiB
+    chunk 1/24 of sample-0422.vcf.gz failed, retry 1 in 250ms
+    copy: reference.fasta.gz queued, 96 chunks, 17.4 MiB
+    chunk 1/96 of reference.fasta.gz failed, retry 1 in 250ms
+    copy: annotations.gff3 queued, 32 chunks, 12.0 MiB
+    chunk 1/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 1  384.0 KiB
-    chunk 2/32 acknowledged for oslo-index.parquet
+    chunk 2/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 2  384.0 KiB
-    chunk 4/128 acknowledged for inventory.parquet
+    chunk 4/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 4  1.0 MiB
-    chunk 5/128 acknowledged for inventory.parquet
+    chunk 5/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 5  1.0 MiB
-    chunk 6/128 acknowledged for inventory.parquet
+    chunk 6/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 6  1.0 MiB
-    chunk 7/128 acknowledged for inventory.parquet
+    chunk 7/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 7  1.0 MiB
-    chunk 3/32 acknowledged for oslo-index.parquet
+    chunk 3/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 3  384.0 KiB
-    chunk 4/32 acknowledged for oslo-index.parquet
+    chunk 4/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 4  384.0 KiB
-    retry cleared: manifest.csv resumed after backoff
-    retry cleared: telemetry-2026-12-04.log resumed after backoff
-    chunk 8/128 acknowledged for inventory.parquet
+    retry cleared: sample-sheet.csv resumed after backoff
+    retry cleared: sample-0421_S1_L001_R1_001.fastq resumed after backoff
+    chunk 8/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 8  1.0 MiB
-    chunk 9/128 acknowledged for inventory.parquet
+    chunk 9/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 9  1.0 MiB
-    chunk 10/128 acknowledged for inventory.parquet
+    chunk 10/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 10  1.0 MiB
-    retry cleared: facility-report.pdf resumed after backoff
-    retry cleared: sensor-grid-2026-11-30.parquet resumed after backoff
-    chunk 5/32 acknowledged for oslo-index.parquet
+    retry cleared: sample-0422.vcf.gz resumed after backoff
+    retry cleared: reference.fasta.gz resumed after backoff
+    chunk 5/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 5  384.0 KiB
-    chunk 6/32 acknowledged for oslo-index.parquet
+    chunk 6/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 6  384.0 KiB
-    chunk 2/48 acknowledged for manifest.csv
+    chunk 2/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 2  97.9 KiB
-    chunk 3/48 acknowledged for manifest.csv
+    chunk 3/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 3  97.9 KiB
-    chunk 4/48 acknowledged for manifest.csv
+    chunk 4/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 4  97.9 KiB
-    chunk 5/48 acknowledged for manifest.csv
+    chunk 5/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 5  97.9 KiB
-    chunk 6/48 acknowledged for manifest.csv
+    chunk 6/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 6  97.9 KiB
-    chunk 7/48 acknowledged for manifest.csv
+    chunk 7/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 7  97.9 KiB
-    chunk 8/48 acknowledged for manifest.csv
+    chunk 8/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 8  97.9 KiB
-    chunk 9/48 acknowledged for manifest.csv
+    chunk 9/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 9  97.9 KiB
-    chunk 10/48 acknowledged for manifest.csv
+    chunk 10/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 10  97.9 KiB
-    chunk 11/48 acknowledged for manifest.csv
+    chunk 11/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 11  97.9 KiB
-    chunk 12/48 acknowledged for manifest.csv
+    chunk 12/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 12  97.9 KiB
-    chunk 13/48 acknowledged for manifest.csv
+    chunk 13/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 13  97.9 KiB
-    chunk 14/48 acknowledged for manifest.csv
+    chunk 14/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 14  97.9 KiB
-    chunk 2/96 of telemetry-2026-12-04.log failed, retry 2 in 250ms
-    chunk 11/128 acknowledged for inventory.parquet
+    chunk 2/64 of sample-0421_S1_L001_R1_001.fastq failed, retry 2 in 250ms
+    chunk 11/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 11  1.0 MiB
-    chunk 12/128 acknowledged for inventory.parquet
+    chunk 12/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 12  1.0 MiB
-    chunk 13/128 acknowledged for inventory.parquet
+    chunk 13/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 13  1.0 MiB
-    chunk 14/128 acknowledged for inventory.parquet
+    chunk 14/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 14  1.0 MiB
-    chunk 2/24 acknowledged for facility-report.pdf
+    chunk 2/24 acknowledged for sample-0422.vcf.gz
         bergen -> oslo  packet 2  89.7 KiB
-    chunk 3/24 acknowledged for facility-report.pdf
+    chunk 3/24 acknowledged for sample-0422.vcf.gz
         bergen -> oslo  packet 3  89.7 KiB
-    chunk 4/24 acknowledged for facility-report.pdf
+    chunk 4/24 acknowledged for sample-0422.vcf.gz
         bergen -> oslo  packet 4  89.7 KiB
-    chunk 5/24 acknowledged for facility-report.pdf
+    chunk 5/24 acknowledged for sample-0422.vcf.gz
         bergen -> oslo  packet 5  89.7 KiB
-    chunk 6/24 acknowledged for facility-report.pdf
+    chunk 6/24 acknowledged for sample-0422.vcf.gz
         bergen -> oslo  packet 6  89.7 KiB
-    chunk 7/24 acknowledged for facility-report.pdf
+    chunk 7/24 acknowledged for sample-0422.vcf.gz
         bergen -> oslo  packet 7  89.7 KiB
-    chunk 2/64 acknowledged for sensor-grid-2026-11-30.parquet
-        oslo -> bergen  packet 2  784.0 KiB
-    chunk 3/64 acknowledged for sensor-grid-2026-11-30.parquet
-        oslo -> bergen  packet 3  784.0 KiB
-    chunk 4/64 acknowledged for sensor-grid-2026-11-30.parquet
-        oslo -> bergen  packet 4  784.0 KiB
-    chunk 5/64 acknowledged for sensor-grid-2026-11-30.parquet
-        oslo -> bergen  packet 5  784.0 KiB
-    chunk 6/64 acknowledged for sensor-grid-2026-11-30.parquet
-        oslo -> bergen  packet 6  784.0 KiB
-    chunk 7/64 acknowledged for sensor-grid-2026-11-30.parquet
-        oslo -> bergen  packet 7  784.0 KiB
-    chunk 8/64 acknowledged for sensor-grid-2026-11-30.parquet
-        oslo -> bergen  packet 8  784.0 KiB
-    chunk 9/64 acknowledged for sensor-grid-2026-11-30.parquet
-        oslo -> bergen  packet 9  784.0 KiB
-    chunk 10/64 acknowledged for sensor-grid-2026-11-30.parquet
-        oslo -> bergen  packet 10  784.0 KiB
-    chunk 11/64 acknowledged for sensor-grid-2026-11-30.parquet
-        oslo -> bergen  packet 11  784.0 KiB
-    chunk 12/64 acknowledged for sensor-grid-2026-11-30.parquet
-        oslo -> bergen  packet 12  784.0 KiB
-    chunk 7/32 acknowledged for oslo-index.parquet
-        bergen -> oslo  packet 7  384.0 KiB
-    chunk 8/32 acknowledged for oslo-index.parquet
-        bergen -> oslo  packet 8  384.0 KiB
-    chunk 9/32 acknowledged for oslo-index.parquet
-        bergen -> oslo  packet 9  384.0 KiB
-    chunk 15/48 acknowledged for manifest.csv
-        oslo -> bergen  packet 15  97.9 KiB
-    chunk 16/48 acknowledged for manifest.csv
-        oslo -> bergen  packet 16  97.9 KiB
-    chunk 17/48 acknowledged for manifest.csv
-        oslo -> bergen  packet 17  97.9 KiB
-    chunk 18/48 acknowledged for manifest.csv
-        oslo -> bergen  packet 18  97.9 KiB
-    chunk 15/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 15  1.0 MiB
-    chunk 16/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 16  1.0 MiB
-    chunk 17/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 17  1.0 MiB
-    chunk 8/24 acknowledged for facility-report.pdf
-        bergen -> oslo  packet 8  89.7 KiB
-    chunk 9/24 acknowledged for facility-report.pdf
-        bergen -> oslo  packet 9  89.7 KiB
-    chunk 13/64 acknowledged for sensor-grid-2026-11-30.parquet
-        oslo -> bergen  packet 13  784.0 KiB
-    chunk 14/64 acknowledged for sensor-grid-2026-11-30.parquet
-        oslo -> bergen  packet 14  784.0 KiB
-    chunk 15/64 acknowledged for sensor-grid-2026-11-30.parquet
-        oslo -> bergen  packet 15  784.0 KiB
-    chunk 10/32 acknowledged for oslo-index.parquet
-        bergen -> oslo  packet 10  384.0 KiB
-    chunk 11/32 acknowledged for oslo-index.parquet
-        bergen -> oslo  packet 11  384.0 KiB
-    chunk 19/48 acknowledged for manifest.csv
-        oslo -> bergen  packet 19  97.9 KiB
-    chunk 20/48 acknowledged for manifest.csv
-        oslo -> bergen  packet 20  97.9 KiB
-    chunk 21/48 acknowledged for manifest.csv
-        oslo -> bergen  packet 21  97.9 KiB
-    chunk 22/48 acknowledged for manifest.csv
-        oslo -> bergen  packet 22  97.9 KiB
-    retry cleared: telemetry-2026-12-04.log resumed after backoff
-    chunk 18/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 18  1.0 MiB
-    chunk 19/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 19  1.0 MiB
-    chunk 20/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 20  1.0 MiB
-    chunk 21/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 21  1.0 MiB
-    chunk 10/24 acknowledged for facility-report.pdf
-        bergen -> oslo  packet 10  89.7 KiB
-    chunk 11/24 acknowledged for facility-report.pdf
-        bergen -> oslo  packet 11  89.7 KiB
-    chunk 16/64 acknowledged for sensor-grid-2026-11-30.parquet
-        oslo -> bergen  packet 16  784.0 KiB
-    chunk 17/64 acknowledged for sensor-grid-2026-11-30.parquet
-        oslo -> bergen  packet 17  784.0 KiB
-    chunk 18/64 acknowledged for sensor-grid-2026-11-30.parquet
-        oslo -> bergen  packet 18  784.0 KiB
-    chunk 12/32 acknowledged for oslo-index.parquet
-        bergen -> oslo  packet 12  384.0 KiB
-    chunk 13/32 acknowledged for oslo-index.parquet
-        bergen -> oslo  packet 13  384.0 KiB
-    chunk 23/48 acknowledged for manifest.csv
-        oslo -> bergen  packet 23  97.9 KiB
-    chunk 24/48 acknowledged for manifest.csv
-        oslo -> bergen  packet 24  97.9 KiB
-    chunk 25/48 acknowledged for manifest.csv
-        oslo -> bergen  packet 25  97.9 KiB
-    chunk 26/48 acknowledged for manifest.csv
-        oslo -> bergen  packet 26  97.9 KiB
-    chunk 3/96 acknowledged for telemetry-2026-12-04.log
+    chunk 2/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 2  185.5 KiB
+    chunk 3/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 3  185.5 KiB
-    chunk 4/96 acknowledged for telemetry-2026-12-04.log
+    chunk 4/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 4  185.5 KiB
-    chunk 5/96 acknowledged for telemetry-2026-12-04.log
+    chunk 5/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 5  185.5 KiB
-    chunk 6/96 acknowledged for telemetry-2026-12-04.log
+    chunk 6/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 6  185.5 KiB
-    chunk 7/96 acknowledged for telemetry-2026-12-04.log
+    chunk 7/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 7  185.5 KiB
-    chunk 8/96 acknowledged for telemetry-2026-12-04.log
+    chunk 8/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 8  185.5 KiB
-    chunk 9/96 acknowledged for telemetry-2026-12-04.log
+    chunk 9/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 9  185.5 KiB
-    chunk 10/96 acknowledged for telemetry-2026-12-04.log
+    chunk 10/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 10  185.5 KiB
-    chunk 11/96 acknowledged for telemetry-2026-12-04.log
+    chunk 11/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 11  185.5 KiB
-    chunk 12/96 acknowledged for telemetry-2026-12-04.log
+    chunk 12/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 12  185.5 KiB
-    chunk 13/96 acknowledged for telemetry-2026-12-04.log
+    chunk 13/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 13  185.5 KiB
-    chunk 14/96 acknowledged for telemetry-2026-12-04.log
+    chunk 14/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 14  185.5 KiB
-    chunk 15/96 acknowledged for telemetry-2026-12-04.log
+    chunk 15/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 15  185.5 KiB
-    chunk 16/96 acknowledged for telemetry-2026-12-04.log
+    chunk 16/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 16  185.5 KiB
-    chunk 17/96 acknowledged for telemetry-2026-12-04.log
+    chunk 17/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 17  185.5 KiB
-    chunk 18/96 acknowledged for telemetry-2026-12-04.log
+    chunk 18/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 18  185.5 KiB
-    chunk 19/96 acknowledged for telemetry-2026-12-04.log
+    chunk 19/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 19  185.5 KiB
-    chunk 20/96 acknowledged for telemetry-2026-12-04.log
+    chunk 20/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 20  185.5 KiB
-    chunk 21/96 acknowledged for telemetry-2026-12-04.log
+    chunk 21/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 21  185.5 KiB
-    chunk 22/96 acknowledged for telemetry-2026-12-04.log
+    chunk 22/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 22  185.5 KiB
-    chunk 23/96 acknowledged for telemetry-2026-12-04.log
+    chunk 23/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 23  185.5 KiB
-    chunk 24/96 acknowledged for telemetry-2026-12-04.log
+    chunk 24/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 24  185.5 KiB
-    chunk 25/96 acknowledged for telemetry-2026-12-04.log
+    chunk 25/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 25  185.5 KiB
-    chunk 26/96 acknowledged for telemetry-2026-12-04.log
+    chunk 7/32 acknowledged for annotations.gff3
+        bergen -> oslo  packet 7  384.0 KiB
+    chunk 8/32 acknowledged for annotations.gff3
+        bergen -> oslo  packet 8  384.0 KiB
+    chunk 9/32 acknowledged for annotations.gff3
+        bergen -> oslo  packet 9  384.0 KiB
+    chunk 15/48 acknowledged for sample-sheet.csv
+        oslo -> bergen  packet 15  97.9 KiB
+    chunk 16/48 acknowledged for sample-sheet.csv
+        oslo -> bergen  packet 16  97.9 KiB
+    chunk 17/48 acknowledged for sample-sheet.csv
+        oslo -> bergen  packet 17  97.9 KiB
+    chunk 18/48 acknowledged for sample-sheet.csv
+        oslo -> bergen  packet 18  97.9 KiB
+    chunk 15/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 15  1.0 MiB
+    chunk 16/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 16  1.0 MiB
+    chunk 17/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 17  1.0 MiB
+    chunk 8/24 acknowledged for sample-0422.vcf.gz
+        bergen -> oslo  packet 8  89.7 KiB
+    chunk 9/24 acknowledged for sample-0422.vcf.gz
+        bergen -> oslo  packet 9  89.7 KiB
+    chunk 26/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 26  185.5 KiB
-    chunk 27/96 acknowledged for telemetry-2026-12-04.log
+    chunk 27/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 27  185.5 KiB
-    chunk 28/96 acknowledged for telemetry-2026-12-04.log
+    chunk 28/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 28  185.5 KiB
-    chunk 29/96 acknowledged for telemetry-2026-12-04.log
+    chunk 29/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 29  185.5 KiB
-    chunk 30/96 acknowledged for telemetry-2026-12-04.log
+    chunk 30/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 30  185.5 KiB
-    chunk 31/96 acknowledged for telemetry-2026-12-04.log
+    chunk 31/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 31  185.5 KiB
-    chunk 32/96 acknowledged for telemetry-2026-12-04.log
+    chunk 10/32 acknowledged for annotations.gff3
+        bergen -> oslo  packet 10  384.0 KiB
+    chunk 11/32 acknowledged for annotations.gff3
+        bergen -> oslo  packet 11  384.0 KiB
+    chunk 19/48 acknowledged for sample-sheet.csv
+        oslo -> bergen  packet 19  97.9 KiB
+    chunk 20/48 acknowledged for sample-sheet.csv
+        oslo -> bergen  packet 20  97.9 KiB
+    chunk 21/48 acknowledged for sample-sheet.csv
+        oslo -> bergen  packet 21  97.9 KiB
+    chunk 22/48 acknowledged for sample-sheet.csv
+        oslo -> bergen  packet 22  97.9 KiB
+    retry cleared: sample-0421_S1_L001_R1_001.fastq resumed after backoff
+    chunk 18/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 18  1.0 MiB
+    chunk 19/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 19  1.0 MiB
+    chunk 20/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 20  1.0 MiB
+    chunk 21/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 21  1.0 MiB
+    chunk 10/24 acknowledged for sample-0422.vcf.gz
+        bergen -> oslo  packet 10  89.7 KiB
+    chunk 11/24 acknowledged for sample-0422.vcf.gz
+        bergen -> oslo  packet 11  89.7 KiB
+    chunk 32/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 32  185.5 KiB
-    chunk 33/96 acknowledged for telemetry-2026-12-04.log
+    chunk 33/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 33  185.5 KiB
-    chunk 34/96 acknowledged for telemetry-2026-12-04.log
+    chunk 34/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 34  185.5 KiB
-    chunk 35/96 acknowledged for telemetry-2026-12-04.log
+    chunk 35/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 35  185.5 KiB
-    chunk 36/96 acknowledged for telemetry-2026-12-04.log
+    chunk 36/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 36  185.5 KiB
-    chunk 37/96 acknowledged for telemetry-2026-12-04.log
+    chunk 37/96 acknowledged for reference.fasta.gz
         oslo -> bergen  packet 37  185.5 KiB
-    chunk 38/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 38  185.5 KiB
-    chunk 39/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 39  185.5 KiB
-    chunk 40/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 40  185.5 KiB
-    chunk 41/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 41  185.5 KiB
-    chunk 42/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 42  185.5 KiB
-    chunk 43/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 43  185.5 KiB
-    chunk 44/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 44  185.5 KiB
-    chunk 22/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 22  1.0 MiB
-    chunk 23/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 23  1.0 MiB
-    chunk 24/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 24  1.0 MiB
-    chunk 12/24 acknowledged for facility-report.pdf
-        bergen -> oslo  packet 12  89.7 KiB
-    chunk 13/24 acknowledged for facility-report.pdf
-        bergen -> oslo  packet 13  89.7 KiB
-    chunk 19/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 12/32 acknowledged for annotations.gff3
+        bergen -> oslo  packet 12  384.0 KiB
+    chunk 13/32 acknowledged for annotations.gff3
+        bergen -> oslo  packet 13  384.0 KiB
+    chunk 23/48 acknowledged for sample-sheet.csv
+        oslo -> bergen  packet 23  97.9 KiB
+    chunk 24/48 acknowledged for sample-sheet.csv
+        oslo -> bergen  packet 24  97.9 KiB
+    chunk 25/48 acknowledged for sample-sheet.csv
+        oslo -> bergen  packet 25  97.9 KiB
+    chunk 26/48 acknowledged for sample-sheet.csv
+        oslo -> bergen  packet 26  97.9 KiB
+    chunk 3/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
+        oslo -> bergen  packet 3  784.0 KiB
+    chunk 4/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
+        oslo -> bergen  packet 4  784.0 KiB
+    chunk 5/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
+        oslo -> bergen  packet 5  784.0 KiB
+    chunk 6/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
+        oslo -> bergen  packet 6  784.0 KiB
+    chunk 7/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
+        oslo -> bergen  packet 7  784.0 KiB
+    chunk 8/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
+        oslo -> bergen  packet 8  784.0 KiB
+    chunk 9/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
+        oslo -> bergen  packet 9  784.0 KiB
+    chunk 10/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
+        oslo -> bergen  packet 10  784.0 KiB
+    chunk 11/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
+        oslo -> bergen  packet 11  784.0 KiB
+    chunk 12/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
+        oslo -> bergen  packet 12  784.0 KiB
+    chunk 13/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
+        oslo -> bergen  packet 13  784.0 KiB
+    chunk 14/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
+        oslo -> bergen  packet 14  784.0 KiB
+    chunk 15/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
+        oslo -> bergen  packet 15  784.0 KiB
+    chunk 16/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
+        oslo -> bergen  packet 16  784.0 KiB
+    chunk 17/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
+        oslo -> bergen  packet 17  784.0 KiB
+    chunk 18/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
+        oslo -> bergen  packet 18  784.0 KiB
+    chunk 19/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 19  784.0 KiB
-    chunk 20/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 20/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 20  784.0 KiB
-    chunk 21/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 21/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 21  784.0 KiB
-    chunk 14/32 acknowledged for oslo-index.parquet
+    chunk 22/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 22  1.0 MiB
+    chunk 23/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 23  1.0 MiB
+    chunk 24/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 24  1.0 MiB
+    chunk 12/24 acknowledged for sample-0422.vcf.gz
+        bergen -> oslo  packet 12  89.7 KiB
+    chunk 13/24 acknowledged for sample-0422.vcf.gz
+        bergen -> oslo  packet 13  89.7 KiB
+    chunk 38/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 38  185.5 KiB
+    chunk 39/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 39  185.5 KiB
+    chunk 40/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 40  185.5 KiB
+    chunk 41/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 41  185.5 KiB
+    chunk 42/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 42  185.5 KiB
+    chunk 43/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 43  185.5 KiB
+    chunk 44/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 44  185.5 KiB
+    chunk 14/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 14  384.0 KiB
-    chunk 15/32 acknowledged for oslo-index.parquet
+    chunk 15/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 15  384.0 KiB
-    chunk 27/48 acknowledged for manifest.csv
+    chunk 27/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 27  97.9 KiB
-    chunk 28/48 acknowledged for manifest.csv
+    chunk 28/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 28  97.9 KiB
-    chunk 29/48 acknowledged for manifest.csv
+    chunk 29/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 29  97.9 KiB
-    chunk 45/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 45  185.5 KiB
-    chunk 46/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 46  185.5 KiB
-    chunk 47/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 47  185.5 KiB
-    chunk 48/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 48  185.5 KiB
-    chunk 49/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 49  185.5 KiB
-    chunk 50/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 50  185.5 KiB
-    chunk 25/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 25  1.0 MiB
-    chunk 26/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 26  1.0 MiB
-    chunk 27/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 27  1.0 MiB
-    chunk 28/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 28  1.0 MiB
-    chunk 14/24 acknowledged for facility-report.pdf
-        bergen -> oslo  packet 14  89.7 KiB
-    chunk 15/24 acknowledged for facility-report.pdf
-        bergen -> oslo  packet 15  89.7 KiB
-    chunk 22/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 22/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 22  784.0 KiB
-    chunk 23/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 23/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 23  784.0 KiB
-    chunk 24/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 24/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 24  784.0 KiB
-    chunk 16/32 acknowledged for oslo-index.parquet
+    chunk 25/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 25  1.0 MiB
+    chunk 26/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 26  1.0 MiB
+    chunk 27/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 27  1.0 MiB
+    chunk 28/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 28  1.0 MiB
+    chunk 14/24 acknowledged for sample-0422.vcf.gz
+        bergen -> oslo  packet 14  89.7 KiB
+    chunk 15/24 acknowledged for sample-0422.vcf.gz
+        bergen -> oslo  packet 15  89.7 KiB
+    chunk 45/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 45  185.5 KiB
+    chunk 46/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 46  185.5 KiB
+    chunk 47/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 47  185.5 KiB
+    chunk 48/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 48  185.5 KiB
+    chunk 49/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 49  185.5 KiB
+    chunk 50/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 50  185.5 KiB
+    chunk 16/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 16  384.0 KiB
-    chunk 17/32 acknowledged for oslo-index.parquet
+    chunk 17/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 17  384.0 KiB
-    chunk 18/32 acknowledged for oslo-index.parquet
+    chunk 18/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 18  384.0 KiB
-    chunk 30/48 acknowledged for manifest.csv
+    chunk 30/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 30  97.9 KiB
-    chunk 31/48 acknowledged for manifest.csv
+    chunk 31/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 31  97.9 KiB
-    chunk 32/48 acknowledged for manifest.csv
+    chunk 32/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 32  97.9 KiB
-    chunk 33/48 acknowledged for manifest.csv
+    chunk 33/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 33  97.9 KiB
-    chunk 51/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 51  185.5 KiB
-    chunk 52/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 52  185.5 KiB
-    chunk 53/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 53  185.5 KiB
-    chunk 54/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 54  185.5 KiB
-    chunk 55/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 55  185.5 KiB
-    chunk 56/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 56  185.5 KiB
-    chunk 29/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 29  1.0 MiB
-    chunk 30/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 30  1.0 MiB
-    chunk 31/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 31  1.0 MiB
-    chunk 32/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 32  1.0 MiB
-    inventory.parquet: 25%  16.0 MiB/s  eta 6.2s
-    chunk 16/24 acknowledged for facility-report.pdf
-        bergen -> oslo  packet 16  89.7 KiB
-    chunk 17/24 acknowledged for facility-report.pdf
-        bergen -> oslo  packet 17  89.7 KiB
-    chunk 25/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 25/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 25  784.0 KiB
-    chunk 26/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 26/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 26  784.0 KiB
-    chunk 27/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 27/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 27  784.0 KiB
-    chunk 19/32 acknowledged for oslo-index.parquet
+    chunk 29/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 29  1.0 MiB
+    chunk 30/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 30  1.0 MiB
+    chunk 31/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 31  1.0 MiB
+    chunk 32/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 32  1.0 MiB
+    sample-0421.bam: 25%  16.0 MiB/s  eta 6.2s
+    chunk 16/24 acknowledged for sample-0422.vcf.gz
+        bergen -> oslo  packet 16  89.7 KiB
+    chunk 17/24 acknowledged for sample-0422.vcf.gz
+        bergen -> oslo  packet 17  89.7 KiB
+    chunk 51/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 51  185.5 KiB
+    chunk 52/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 52  185.5 KiB
+    chunk 53/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 53  185.5 KiB
+    chunk 54/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 54  185.5 KiB
+    chunk 55/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 55  185.5 KiB
+    chunk 56/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 56  185.5 KiB
+    chunk 19/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 19  384.0 KiB
-    chunk 20/32 acknowledged for oslo-index.parquet
+    chunk 20/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 20  384.0 KiB
-    chunk 34/48 acknowledged for manifest.csv
+    chunk 34/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 34  97.9 KiB
-    chunk 35/48 acknowledged for manifest.csv
+    chunk 35/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 35  97.9 KiB
-    chunk 36/48 acknowledged for manifest.csv
+    chunk 36/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 36  97.9 KiB
-    chunk 37/48 acknowledged for manifest.csv
+    chunk 37/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 37  97.9 KiB
-    chunk 57/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 57  185.5 KiB
-    chunk 58/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 58  185.5 KiB
-    chunk 59/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 59  185.5 KiB
-    chunk 60/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 60  185.5 KiB
-    chunk 61/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 61  185.5 KiB
-    chunk 62/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 62  185.5 KiB
-    chunk 63/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 63  185.5 KiB
-    chunk 33/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 33  1.0 MiB
-    chunk 34/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 34  1.0 MiB
-    chunk 35/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 35  1.0 MiB
-    chunk 18/24 acknowledged for facility-report.pdf
-        bergen -> oslo  packet 18  89.7 KiB
-    chunk 19/24 acknowledged for facility-report.pdf
-        bergen -> oslo  packet 19  89.7 KiB
-    chunk 28/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 28/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 28  784.0 KiB
-    chunk 29/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 29/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 29  784.0 KiB
-    chunk 30/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 30/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 30  784.0 KiB
-    chunk 21/32 acknowledged for oslo-index.parquet
+    chunk 33/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 33  1.0 MiB
+    chunk 34/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 34  1.0 MiB
+    chunk 35/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 35  1.0 MiB
+    chunk 18/24 acknowledged for sample-0422.vcf.gz
+        bergen -> oslo  packet 18  89.7 KiB
+    chunk 19/24 acknowledged for sample-0422.vcf.gz
+        bergen -> oslo  packet 19  89.7 KiB
+    chunk 57/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 57  185.5 KiB
+    chunk 58/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 58  185.5 KiB
+    chunk 59/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 59  185.5 KiB
+    chunk 60/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 60  185.5 KiB
+    chunk 61/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 61  185.5 KiB
+    chunk 62/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 62  185.5 KiB
+    chunk 63/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 63  185.5 KiB
+    chunk 21/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 21  384.0 KiB
-    chunk 22/32 acknowledged for oslo-index.parquet
+    chunk 22/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 22  384.0 KiB
-    chunk 38/48 acknowledged for manifest.csv
+    chunk 38/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 38  97.9 KiB
-    chunk 39/48 acknowledged for manifest.csv
+    chunk 39/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 39  97.9 KiB
-    chunk 40/48 acknowledged for manifest.csv
+    chunk 40/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 40  97.9 KiB
-    chunk 41/48 acknowledged for manifest.csv
+    chunk 41/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 41  97.9 KiB
-    chunk 64/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 64  185.5 KiB
-    chunk 65/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 65  185.5 KiB
-    chunk 66/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 66  185.5 KiB
-    chunk 67/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 67  185.5 KiB
-    chunk 68/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 68  185.5 KiB
-    chunk 69/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 69  185.5 KiB
-    chunk 36/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 36  1.0 MiB
-    chunk 37/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 37  1.0 MiB
-    chunk 38/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 38  1.0 MiB
-    chunk 39/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 39  1.0 MiB
-    chunk 20/24 acknowledged for facility-report.pdf
-        bergen -> oslo  packet 20  89.7 KiB
-    chunk 21/24 acknowledged for facility-report.pdf
-        bergen -> oslo  packet 21  89.7 KiB
-    chunk 31/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 31/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 31  784.0 KiB
-    chunk 32/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 32/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 32  784.0 KiB
-    chunk 33/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 33/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 33  784.0 KiB
-    chunk 23/32 acknowledged for oslo-index.parquet
+    chunk 36/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 36  1.0 MiB
+    chunk 37/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 37  1.0 MiB
+    chunk 38/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 38  1.0 MiB
+    chunk 39/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 39  1.0 MiB
+    chunk 20/24 acknowledged for sample-0422.vcf.gz
+        bergen -> oslo  packet 20  89.7 KiB
+    chunk 21/24 acknowledged for sample-0422.vcf.gz
+        bergen -> oslo  packet 21  89.7 KiB
+    chunk 64/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 64  185.5 KiB
+    chunk 65/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 65  185.5 KiB
+    chunk 66/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 66  185.5 KiB
+    chunk 67/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 67  185.5 KiB
+    chunk 68/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 68  185.5 KiB
+    chunk 69/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 69  185.5 KiB
+    chunk 23/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 23  384.0 KiB
-    chunk 24/32 acknowledged for oslo-index.parquet
+    chunk 24/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 24  384.0 KiB
-    oslo-index.parquet: 75%  3.7 MiB/s  eta 0.8s
-    chunk 42/48 acknowledged for manifest.csv
+    annotations.gff3: 75%  3.7 MiB/s  eta 0.8s
+    chunk 42/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 42  97.9 KiB
-    chunk 43/48 acknowledged for manifest.csv
+    chunk 43/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 43  97.9 KiB
-    chunk 44/48 acknowledged for manifest.csv
+    chunk 44/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 44  97.9 KiB
-    chunk 70/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 70  185.5 KiB
-    chunk 71/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 71  185.5 KiB
-    chunk 72/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 72  185.5 KiB
-    chunk 73/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 73  185.5 KiB
-    chunk 74/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 74  185.5 KiB
-    chunk 75/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 75  185.5 KiB
-    chunk 40/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 40  1.0 MiB
-    chunk 41/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 41  1.0 MiB
-    chunk 42/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 42  1.0 MiB
-    chunk 22/24 acknowledged for facility-report.pdf
-        bergen -> oslo  packet 22  89.7 KiB
-    chunk 23/24 acknowledged for facility-report.pdf
-        bergen -> oslo  packet 23  89.7 KiB
-    chunk 34/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 34/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 34  784.0 KiB
-    chunk 35/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 35/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 35  784.0 KiB
-    chunk 36/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 36/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 36  784.0 KiB
-    chunk 25/32 acknowledged for oslo-index.parquet
+    chunk 40/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 40  1.0 MiB
+    chunk 41/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 41  1.0 MiB
+    chunk 42/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 42  1.0 MiB
+    chunk 22/24 acknowledged for sample-0422.vcf.gz
+        bergen -> oslo  packet 22  89.7 KiB
+    chunk 23/24 acknowledged for sample-0422.vcf.gz
+        bergen -> oslo  packet 23  89.7 KiB
+    chunk 70/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 70  185.5 KiB
+    chunk 71/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 71  185.5 KiB
+    chunk 72/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 72  185.5 KiB
+    chunk 73/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 73  185.5 KiB
+    chunk 74/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 74  185.5 KiB
+    chunk 75/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 75  185.5 KiB
+    chunk 25/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 25  384.0 KiB
-    chunk 26/32 acknowledged for oslo-index.parquet
+    chunk 26/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 26  384.0 KiB
-    chunk 27/32 acknowledged for oslo-index.parquet
+    chunk 27/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 27  384.0 KiB
-    chunk 45/48 acknowledged for manifest.csv
+    chunk 45/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 45  97.9 KiB
-    chunk 46/48 acknowledged for manifest.csv
+    chunk 46/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 46  97.9 KiB
-    chunk 47/48 acknowledged for manifest.csv
+    chunk 47/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 47  97.9 KiB
-    chunk 48/48 acknowledged for manifest.csv
+    chunk 48/48 acknowledged for sample-sheet.csv
         oslo -> bergen  packet 48  97.9 KiB
-    transfer complete: manifest.csv  4.6 MiB  checksum sha256:9c1f4b2ae7d0  etag
-    chunk 76/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 76  185.5 KiB
-    chunk 77/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 77  185.5 KiB
-    chunk 78/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 78  185.5 KiB
-    chunk 79/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 79  185.5 KiB
-    chunk 80/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 80  185.5 KiB
-    chunk 81/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 81  185.5 KiB
-    chunk 82/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 82  185.5 KiB
-    chunk 43/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 43  1.0 MiB
-    chunk 44/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 44  1.0 MiB
-    chunk 45/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 45  1.0 MiB
-    chunk 46/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 46  1.0 MiB
-    chunk 24/24 acknowledged for facility-report.pdf
-        bergen -> oslo  packet 24  89.7 KiB
-    transfer complete: facility-report.pdf  2.1 MiB  checksum sha256:5c8a1d09fb4
-    chunk 37/64 acknowledged for sensor-grid-2026-11-30.parquet
+    transfer complete: sample-sheet.csv  4.6 MiB  checksum sha256:9c1f4b2ae7d0  
+    chunk 37/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 37  784.0 KiB
-    chunk 38/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 38/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 38  784.0 KiB
-    chunk 39/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 39/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 39  784.0 KiB
-    chunk 28/32 acknowledged for oslo-index.parquet
+    chunk 43/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 43  1.0 MiB
+    chunk 44/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 44  1.0 MiB
+    chunk 45/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 45  1.0 MiB
+    chunk 46/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 46  1.0 MiB
+    chunk 24/24 acknowledged for sample-0422.vcf.gz
+        bergen -> oslo  packet 24  89.7 KiB
+    transfer complete: sample-0422.vcf.gz  2.1 MiB  checksum sha256:5c8a1d09fb43
+    chunk 76/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 76  185.5 KiB
+    chunk 77/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 77  185.5 KiB
+    chunk 78/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 78  185.5 KiB
+    chunk 79/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 79  185.5 KiB
+    chunk 80/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 80  185.5 KiB
+    chunk 81/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 81  185.5 KiB
+    chunk 82/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 82  185.5 KiB
+    chunk 28/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 28  384.0 KiB
-    chunk 29/32 acknowledged for oslo-index.parquet
+    chunk 29/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 29  384.0 KiB
-    chunk 83/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 83  185.5 KiB
-    chunk 84/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 84  185.5 KiB
-    chunk 85/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 85  185.5 KiB
-    chunk 86/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 86  185.5 KiB
-    chunk 87/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 87  185.5 KiB
-    chunk 88/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 88  185.5 KiB
-    chunk 47/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 47  1.0 MiB
-    chunk 48/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 48  1.0 MiB
-    chunk 49/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 49  1.0 MiB
-    chunk 40/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 40/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 40  784.0 KiB
-    chunk 41/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 41/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 41  784.0 KiB
-    chunk 42/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 42/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 42  784.0 KiB
-    chunk 30/32 acknowledged for oslo-index.parquet
+    chunk 47/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 47  1.0 MiB
+    chunk 48/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 48  1.0 MiB
+    chunk 49/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 49  1.0 MiB
+    chunk 83/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 83  185.5 KiB
+    chunk 84/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 84  185.5 KiB
+    chunk 85/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 85  185.5 KiB
+    chunk 86/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 86  185.5 KiB
+    chunk 87/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 87  185.5 KiB
+    chunk 88/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 88  185.5 KiB
+    chunk 30/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 30  384.0 KiB
-    chunk 31/32 acknowledged for oslo-index.parquet
+    chunk 31/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 31  384.0 KiB
-    chunk 89/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 89  185.5 KiB
-    chunk 90/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 90  185.5 KiB
-    chunk 91/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 91  185.5 KiB
-    chunk 92/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 92  185.5 KiB
-    chunk 93/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 93  185.5 KiB
-    chunk 94/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 94  185.5 KiB
-    chunk 50/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 50  1.0 MiB
-    chunk 51/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 51  1.0 MiB
-    chunk 52/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 52  1.0 MiB
-    chunk 53/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 53  1.0 MiB
-    chunk 43/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 43/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 43  784.0 KiB
-    chunk 44/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 44/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 44  784.0 KiB
-    chunk 45/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 45/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 45  784.0 KiB
-    chunk 32/32 acknowledged for oslo-index.parquet
+    chunk 50/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 50  1.0 MiB
+    chunk 51/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 51  1.0 MiB
+    chunk 52/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 52  1.0 MiB
+    chunk 53/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 53  1.0 MiB
+    chunk 89/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 89  185.5 KiB
+    chunk 90/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 90  185.5 KiB
+    chunk 91/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 91  185.5 KiB
+    chunk 92/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 92  185.5 KiB
+    chunk 93/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 93  185.5 KiB
+    chunk 94/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 94  185.5 KiB
+    chunk 32/32 acknowledged for annotations.gff3
         bergen -> oslo  packet 32  384.0 KiB
-    transfer complete: oslo-index.parquet  12.0 MiB  checksum sha256:19f8c5a3d0e
-    chunk 95/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 95  185.5 KiB
-    chunk 96/96 acknowledged for telemetry-2026-12-04.log
-        oslo -> bergen  packet 96  185.5 KiB
-    transfer complete: telemetry-2026-12-04.log  17.4 MiB  checksum sha256:41ab7
-    chunk 54/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 54  1.0 MiB
-    chunk 55/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 55  1.0 MiB
-    chunk 56/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 56  1.0 MiB
-    chunk 46/64 acknowledged for sensor-grid-2026-11-30.parquet
+    transfer complete: annotations.gff3  12.0 MiB  checksum sha256:19f8c5a3d0e7 
+    chunk 46/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 46  784.0 KiB
-    chunk 47/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 47/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 47  784.0 KiB
-    chunk 48/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 48/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 48  784.0 KiB
-    sensor-grid-2026-11-30.parquet: 75%  10.8 MiB/s  eta 1.1s
-    chunk 57/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 57  1.0 MiB
-    chunk 58/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 58  1.0 MiB
-    chunk 59/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 59  1.0 MiB
-    chunk 60/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 60  1.0 MiB
-    chunk 49/64 acknowledged for sensor-grid-2026-11-30.parquet
+    sample-0421_S1_L001_R1_001.fastq: 75%  10.8 MiB/s  eta 1.1s
+    chunk 54/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 54  1.0 MiB
+    chunk 55/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 55  1.0 MiB
+    chunk 56/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 56  1.0 MiB
+    chunk 95/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 95  185.5 KiB
+    chunk 96/96 acknowledged for reference.fasta.gz
+        oslo -> bergen  packet 96  185.5 KiB
+    transfer complete: reference.fasta.gz  17.4 MiB  checksum sha256:c4e8a017bb5
+    chunk 49/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 49  784.0 KiB
-    chunk 50/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 50/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 50  784.0 KiB
-    chunk 51/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 51/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 51  784.0 KiB
-    chunk 61/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 61  1.0 MiB
-    chunk 62/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 62  1.0 MiB
-    chunk 63/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 63  1.0 MiB
-    chunk 64/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 64  1.0 MiB
-    inventory.parquet: 50%  17.1 MiB/s  eta 3.8s
-    chunk 52/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 57/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 57  1.0 MiB
+    chunk 58/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 58  1.0 MiB
+    chunk 59/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 59  1.0 MiB
+    chunk 60/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 60  1.0 MiB
+    chunk 52/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 52  784.0 KiB
-    chunk 53/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 53/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 53  784.0 KiB
-    chunk 54/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 54/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 54  784.0 KiB
-    chunk 55/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 55/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 55  784.0 KiB
-    chunk 65/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 65  1.0 MiB
-    chunk 66/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 66  1.0 MiB
-    chunk 67/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 67  1.0 MiB
-    chunk 56/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 61/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 61  1.0 MiB
+    chunk 62/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 62  1.0 MiB
+    chunk 63/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 63  1.0 MiB
+    chunk 64/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 64  1.0 MiB
+    sample-0421.bam: 50%  17.1 MiB/s  eta 3.8s
+    chunk 56/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 56  784.0 KiB
-    chunk 57/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 57/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 57  784.0 KiB
-    chunk 58/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 58/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 58  784.0 KiB
-    chunk 68/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 68  1.0 MiB
-    chunk 69/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 69  1.0 MiB
-    chunk 70/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 70  1.0 MiB
-    chunk 71/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 71  1.0 MiB
-    chunk 59/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 65/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 65  1.0 MiB
+    chunk 66/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 66  1.0 MiB
+    chunk 67/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 67  1.0 MiB
+    chunk 59/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 59  784.0 KiB
-    chunk 60/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 60/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 60  784.0 KiB
-    chunk 61/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 61/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 61  784.0 KiB
-    chunk 72/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 72  1.0 MiB
-    chunk 73/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 73  1.0 MiB
-    chunk 74/128 acknowledged for inventory.parquet
-        bergen -> oslo  packet 74  1.0 MiB
-    chunk 62/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 68/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 68  1.0 MiB
+    chunk 69/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 69  1.0 MiB
+    chunk 70/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 70  1.0 MiB
+    chunk 71/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 71  1.0 MiB
+    chunk 62/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 62  784.0 KiB
-    chunk 63/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 63/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 63  784.0 KiB
-    chunk 64/64 acknowledged for sensor-grid-2026-11-30.parquet
+    chunk 64/64 acknowledged for sample-0421_S1_L001_R1_001.fastq
         oslo -> bergen  packet 64  784.0 KiB
-    transfer complete: sensor-grid-2026-11-30.parquet  49.0 MiB  checksum sha256
-    chunk 75/128 acknowledged for inventory.parquet
+    transfer complete: sample-0421_S1_L001_R1_001.fastq  49.0 MiB  checksum sha2
+    chunk 72/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 72  1.0 MiB
+    chunk 73/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 73  1.0 MiB
+    chunk 74/128 acknowledged for sample-0421.bam
+        bergen -> oslo  packet 74  1.0 MiB
+    chunk 75/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 75  1.0 MiB
-    chunk 76/128 acknowledged for inventory.parquet
+    chunk 76/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 76  1.0 MiB
-    chunk 77/128 acknowledged for inventory.parquet
+    chunk 77/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 77  1.0 MiB
-    chunk 78/128 acknowledged for inventory.parquet
+    chunk 78/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 78  1.0 MiB
-    chunk 79/128 acknowledged for inventory.parquet
+    chunk 79/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 79  1.0 MiB
-    chunk 80/128 acknowledged for inventory.parquet
+    chunk 80/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 80  1.0 MiB
-    chunk 81/128 acknowledged for inventory.parquet
+    chunk 81/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 81  1.0 MiB
-    chunk 82/128 acknowledged for inventory.parquet
+    chunk 82/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 82  1.0 MiB
-    chunk 83/128 acknowledged for inventory.parquet
+    chunk 83/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 83  1.0 MiB
-    chunk 84/128 acknowledged for inventory.parquet
+    chunk 84/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 84  1.0 MiB
-    chunk 85/128 acknowledged for inventory.parquet
+    chunk 85/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 85  1.0 MiB
-    chunk 86/128 acknowledged for inventory.parquet
+    chunk 86/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 86  1.0 MiB
-    chunk 87/128 acknowledged for inventory.parquet
+    chunk 87/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 87  1.0 MiB
-    chunk 88/128 acknowledged for inventory.parquet
+    chunk 88/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 88  1.0 MiB
-    chunk 89/128 acknowledged for inventory.parquet
+    chunk 89/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 89  1.0 MiB
-    chunk 90/128 acknowledged for inventory.parquet
+    chunk 90/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 90  1.0 MiB
-    chunk 91/128 acknowledged for inventory.parquet
+    chunk 91/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 91  1.0 MiB
-    chunk 92/128 acknowledged for inventory.parquet
+    chunk 92/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 92  1.0 MiB
-    chunk 93/128 acknowledged for inventory.parquet
+    chunk 93/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 93  1.0 MiB
-    chunk 94/128 acknowledged for inventory.parquet
+    chunk 94/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 94  1.0 MiB
-    chunk 95/128 acknowledged for inventory.parquet
+    chunk 95/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 95  1.0 MiB
-    chunk 96/128 acknowledged for inventory.parquet
+    chunk 96/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 96  1.0 MiB
-    inventory.parquet: 75%  17.5 MiB/s  eta 1.9s
-    chunk 97/128 acknowledged for inventory.parquet
+    sample-0421.bam: 75%  17.5 MiB/s  eta 1.9s
+    chunk 97/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 97  1.0 MiB
-    chunk 98/128 acknowledged for inventory.parquet
+    chunk 98/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 98  1.0 MiB
-    chunk 99/128 acknowledged for inventory.parquet
+    chunk 99/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 99  1.0 MiB
-    chunk 100/128 acknowledged for inventory.parquet
+    chunk 100/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 100  1.0 MiB
-    chunk 101/128 acknowledged for inventory.parquet
+    chunk 101/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 101  1.0 MiB
-    chunk 102/128 acknowledged for inventory.parquet
+    chunk 102/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 102  1.0 MiB
-    chunk 103/128 acknowledged for inventory.parquet
+    chunk 103/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 103  1.0 MiB
-    chunk 104/128 acknowledged for inventory.parquet
+    chunk 104/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 104  1.0 MiB
-    chunk 105/128 acknowledged for inventory.parquet
+    chunk 105/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 105  1.0 MiB
-    chunk 106/128 acknowledged for inventory.parquet
+    chunk 106/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 106  1.0 MiB
-    chunk 107/128 acknowledged for inventory.parquet
+    chunk 107/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 107  1.0 MiB
-    chunk 108/128 acknowledged for inventory.parquet
+    chunk 108/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 108  1.0 MiB
-    chunk 109/128 acknowledged for inventory.parquet
+    chunk 109/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 109  1.0 MiB
-    chunk 110/128 acknowledged for inventory.parquet
+    chunk 110/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 110  1.0 MiB
-    chunk 111/128 acknowledged for inventory.parquet
+    chunk 111/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 111  1.0 MiB
-    chunk 112/128 acknowledged for inventory.parquet
+    chunk 112/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 112  1.0 MiB
-    chunk 113/128 acknowledged for inventory.parquet
+    chunk 113/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 113  1.0 MiB
-    chunk 114/128 acknowledged for inventory.parquet
+    chunk 114/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 114  1.0 MiB
-    chunk 115/128 acknowledged for inventory.parquet
+    chunk 115/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 115  1.0 MiB
-    chunk 116/128 acknowledged for inventory.parquet
+    chunk 116/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 116  1.0 MiB
-    chunk 117/128 acknowledged for inventory.parquet
+    chunk 117/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 117  1.0 MiB
-    chunk 118/128 acknowledged for inventory.parquet
+    chunk 118/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 118  1.0 MiB
-    chunk 119/128 acknowledged for inventory.parquet
+    chunk 119/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 119  1.0 MiB
-    chunk 120/128 acknowledged for inventory.parquet
+    chunk 120/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 120  1.0 MiB
-    chunk 121/128 acknowledged for inventory.parquet
+    chunk 121/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 121  1.0 MiB
-    chunk 122/128 acknowledged for inventory.parquet
+    chunk 122/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 122  1.0 MiB
-    chunk 123/128 acknowledged for inventory.parquet
+    chunk 123/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 123  1.0 MiB
-    chunk 124/128 acknowledged for inventory.parquet
+    chunk 124/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 124  1.0 MiB
-    chunk 125/128 acknowledged for inventory.parquet
+    chunk 125/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 125  1.0 MiB
-    chunk 126/128 acknowledged for inventory.parquet
+    chunk 126/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 126  1.0 MiB
-    chunk 127/128 acknowledged for inventory.parquet
+    chunk 127/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 127  1.0 MiB
-    chunk 128/128 acknowledged for inventory.parquet
+    chunk 128/128 acknowledged for sample-0421.bam
         bergen -> oslo  packet 128  1.0 MiB
-    transfer complete: inventory.parquet  131.5 MiB  checksum sha256:7de2035fb9a
+    transfer complete: sample-0421.bam  131.5 MiB  checksum sha256:7de2035fb9a1 
     copy: 6 transfers complete, 216.6 MiB moved in total
 
     final state:
-    [ok]      manifest.csv                    4.6 MiB  100%  1.6 MiB/s  eta 0.0s
-    [ok]      telemetry-2026-12-04.log       17.4 MiB  100%  5.3 MiB/s  eta 0.0s
-    [ok]      inventory.parquet             131.5 MiB  100%  17.7 MiB/s  eta 0.0
-    [ok]      facility-report.pdf             2.1 MiB  100%  793.4 KiB/s  eta 0.
-    [ok]      sensor-grid-2026-11-30.parquet   49.0 MiB  100%  11.1 MiB/s  eta 0
-    [ok]      oslo-index.parquet             12.0 MiB  100%  3.9 MiB/s  eta 0.0s
+    [ok]      sample-sheet.csv                4.6 MiB  100%  1.6 MiB/s  eta 0.0s
+    [ok]      sample-0421_S1_L001_R1_001.fastq   49.0 MiB  100%  11.1 MiB/s  eta
+    [ok]      sample-0421.bam               131.5 MiB  100%  17.7 MiB/s  eta 0.0
+    [ok]      sample-0422.vcf.gz              2.1 MiB  100%  793.4 KiB/s  eta 0.
+    [ok]      reference.fasta.gz             17.4 MiB  100%  5.3 MiB/s  eta 0.0s
+    [ok]      annotations.gff3               12.0 MiB  100%  3.9 MiB/s  eta 0.0s
 

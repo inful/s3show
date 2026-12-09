@@ -4,38 +4,38 @@
     the tree grows branch by branch
 
     .
-    |-- manifest.csv  (4.6 MiB)
-    |-- telemetry-2026-12-04.log  (17.4 MiB)
-    |-- inventory.parquet  (131.5 MiB)
-    |-- facility-report.pdf  (2.1 MiB)
-    |-- sensor-grid-2026-11-30.parquet  (49.0 MiB)
-    |-- oslo-index.parquet  (12.0 MiB)
-    |-- reports/
+    |-- sample-sheet.csv  (4.6 MiB)
+    |-- sample-0421_S1_L001_R1_001.fastq  (49.0 MiB)
+    |-- sample-0421.bam  (131.5 MiB)
+    |-- sample-0422.vcf.gz  (2.1 MiB)
+    |-- reference.fasta.gz  (17.4 MiB)
+    |-- annotations.gff3  (12.0 MiB)
+    |-- qc/
     |   `-- 2026/
     |       |-- december/
-    |       |   |-- facility-report.pdf  (2.1 MiB)
-    |       |   |-- manifest.csv  (4.6 MiB)
+    |       |   |-- multiqc-report.html  (2.1 MiB)
+    |       |   |-- sample-sheet.csv  (4.6 MiB)
     |       |   `-- checksums.sha256  (4.0 KiB)
     |       |-- november/
-    |       |   `-- inventory.parquet  (131.5 MiB)
+    |       |   `-- alignment.bam  (131.5 MiB)
     |       `-- summary.md  (31.1 KiB)
     |-- raw/
-    |   |-- telemetry/
-    |   |   |-- 2026-12-04.log  (17.4 MiB)
-    |   |   `-- 2026-12-03.log  (17.1 MiB)
-    |   |-- inventory.parquet  (131.5 MiB)
+    |   |-- reads/
+    |   |   |-- sample-0422_S1_L001_R1_001.fastq  (17.1 MiB)
+    |   |   `-- sample-0422_S1_L001_R2_001.fastq  (17.1 MiB)
+    |   |-- alignment.bam  (131.5 MiB)
     |   |-- checksums.sha256  (4.0 KiB)
-    |   `-- quarterly report.txt  (25.1 KiB)
+    |   `-- sequencing notes.txt  (25.1 KiB)
     |-- meta/
-    |   |-- manifest.json  (12.0 KiB)
+    |   |-- sample-sheet.json  (12.0 KiB)
     |   |-- facilities.yaml  (2.0 KiB)
     |   `-- .partial  (0 B)
     |-- archive/
     |   `-- 2025/
-    |       |-- manifest.csv  (4.1 MiB)
-    |       `-- inventory.parquet  (125.0 MiB)
+    |       |-- sample-sheet.csv  (4.1 MiB)
+    |       `-- alignment.bam  (125.0 MiB)
     `-- incoming/
         `-- pending/
-            `-- sensor-grid-2026-11-30.parquet  (49.0 MiB)
+            `-- annotations.gff3  (12.0 MiB)
     tree: 34 entries under .
 

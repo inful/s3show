@@ -317,20 +317,20 @@ func TestTreeNestsTheEntries(t *testing.T) {
 // TestTreeNarrowsToADirectory proves the tree scene can show one subtree.
 func TestTreeNarrowsToADirectory(t *testing.T) {
 	scen := config.BuiltIn()
-	lines := TreeLines(scen, "reports/")
+	lines := TreeLines(scen, "qc/")
 	if len(lines) == 0 {
 		t.Fatal("the subtree is empty")
 	}
-	if !strings.HasPrefix(lines[0], "reports/") {
-		t.Errorf("the subtree root is %q, want reports/", lines[0])
+	if !strings.HasPrefix(lines[0], "qc/") {
+		t.Errorf("the subtree root is %q, want qc/", lines[0])
 	}
 	// Every entry that belongs to the subtree shows up, and no entry from
 	// outside it does.
 	inside := []string{
-		"december", "facility-report.pdf", "manifest.csv", "checksums.sha256",
-		"november", "inventory.parquet", "summary.md",
+		"december", "multiqc-report.html", "sample-sheet.csv", "checksums.sha256",
+		"november", "alignment.bam", "summary.md",
 	}
-	outside := []string{"sensor-grid-2026-11-30.parquet", "oslo-index.parquet", "telemetry-2026-12-04.log"}
+	outside := []string{"annotations.gff3", "reference.fasta.gz", "sample-0421.bam"}
 	joined := strings.Join(lines, "\n")
 	for _, name := range inside {
 		if !strings.Contains(joined, name) {
