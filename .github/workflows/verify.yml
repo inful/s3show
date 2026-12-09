@@ -32,3 +32,10 @@ jobs:
 
       - name: Acceptance checks
         run: ./verify.sh
+
+      - name: Artwork checks
+        # The animated view is captured through a pty, so this needs a
+        # terminal of its own. The helper sets the size of the pty before
+        # the program under test starts, so the program lays itself out for
+        # the size that is asked for.
+        run: ./verify_art.sh

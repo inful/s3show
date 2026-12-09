@@ -17,7 +17,6 @@ package main
 
 import (
 	"fmt"
-	"io"
 	"os"
 	"os/exec"
 	"os/signal"
@@ -99,46 +98,66 @@ func main() {
 	go func() { done <- cmd.Wait() }()
 
 	deadline := time.After(timeout)
-	buf := make([]byte, 32*1024)
+	chunks := make(chan []byte, 64)
+	go readChunks(ptmx, chunks)
+
 	for {
 		select {
 		case <-done:
-			// Take whatever is still buffered in the pty.
-			drain(ptmx, buf)
+			// The child is gone: take what it drew last and stop.
+			finish(chunks, 250*time.Millisecond)
 			return
 		case <-deadline:
 			_ = cmd.Process.Kill()
-			drain(ptmx, buf)
+			finish(chunks, 250*time.Millisecond)
 			return
-		default:
+		case chunk, ok := <-chunks:
+			if !ok {
+				return
+			}
+			if _, werr := os.Stdout.Write(chunk); werr != nil {
+				return
+			}
 		}
+	}
+}
+
+// readChunks copies what the pty holds into the channel until the pty
+// gives an error, which is what happens once the child is gone.
+func readChunks(ptmx *os.File, out chan<- []byte) {
+	defer close(out)
+	buf := make([]byte, 32*1024)
+	for {
 		n, err := ptmx.Read(buf)
 		if n > 0 {
-			if _, werr := os.Stdout.Write(buf[:n]); werr != nil {
-				return
-			}
-			continue
+			chunk := make([]byte, n)
+			copy(chunk, buf[:n])
+			out <- chunk
 		}
 		if err != nil {
-			if err == io.EOF {
-				return
-			}
 			return
 		}
 	}
 }
 
-// drain copies whatever the pty still holds into stdout.
-func drain(ptmx *os.File, buf []byte) {
+// finish copies the last of the output out.
+//
+// The wait is bounded on purpose: the read on the pty blocks while the
+// parent holds the slave side open, and nothing closes it now that the
+// child has gone. A read that is only checked between reads would wait
+// forever, so the deadline is what ends the capture.
+func finish(chunks <-chan []byte, wait time.Duration) {
+	stop := time.After(wait)
 	for {
-		n, err := ptmx.Read(buf)
-		if n > 0 {
-			if _, werr := os.Stdout.Write(buf[:n]); werr != nil {
+		select {
+		case chunk, ok := <-chunks:
+			if !ok {
 				return
 			}
-			continue
-		}
-		if err != nil {
+			if _, werr := os.Stdout.Write(chunk); werr != nil {
+				return
+			}
+		case <-stop:
 			return
 		}
 	}
