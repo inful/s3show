@@ -74,6 +74,11 @@ func (m copyModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.resize()
 		return m, nil
 	case tea.KeyMsg:
+		if m.done {
+			// The scene is over and its last frame is on the screen: any
+			// key ends it, so the show can move on.
+			return m, tea.Quit
+		}
 		switch msg.String() {
 		case "q", "esc", "ctrl+c":
 			m.quit = true
@@ -96,7 +101,9 @@ func (m copyModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, tea.Batch(cmds...)
 	case tickMsg:
 		if m.done {
-			return m, tea.Quit
+			// The animation is over: the last frame stays on the screen
+			// until a key is pressed.
+			return m, nil
 		}
 		events := m.sim.Advance(120)
 		for _, e := range events {
@@ -111,7 +118,7 @@ func (m copyModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, tea.Batch(m.updateBars(), tick(m.speed))
 	case frameMsg:
 		if m.done {
-			return m, tea.Quit
+			return m, nil
 		}
 		m.frames++
 		return m, frame(m.speed)
@@ -275,7 +282,7 @@ func (m copyModel) View() string {
 	lb := m.budget()
 	var b strings.Builder
 	b.WriteString(m.theme.Title.Render("S3SHOW  copy scene"))
-	b.WriteString(m.theme.Dim.Render("   q / esc / ctrl+c to quit"))
+	b.WriteString(keyHint(m.theme, m.done))
 	b.WriteString("\n\n")
 
 	progresses := scenes.CopyProgress(m.sim)

@@ -84,6 +84,11 @@ parent's size and a measurement taken through it is silently wrong. It
 reports the same width for every width you ask for, and a layout bug at 120
 columns stays invisible. `cmd/ptycap` sets the size before the child starts.
 
+`cmd/ptycap` also presses a key for the program it captures, because a scene
+that is over waits for one. The key is a space, and a scene ignores a key it
+does not know while it runs, so the space only ends the hold once the scene is
+over.
+
 ## Usage
 
 ```
@@ -391,8 +396,11 @@ traceback, and exits nonzero. The message names what went wrong, for example
 ## Keyboard and layout
 
 In the animated view `q`, `Escape` and `Ctrl-C` leave the scene and restore the
-terminal. The layout follows the window size and is correct at 80x24 and at
-120x40, with no overflow.
+terminal. A scene that is over holds its last frame on the screen and waits
+for a key: the header of the frame says `press any key to continue`, and any
+key ends the scene, so the show moves on when you are ready. The layout
+follows the window size and is correct at 80x24 and at 120x40, with no
+overflow.
 
 ## Stage tips
 
@@ -448,9 +456,11 @@ contains no escape bytes, so it pastes into a document as it is.
 **Pause between the scenes.** `show` runs four scenes in order and prints a
 caption before each one, for example `[scene 1/4] copying a manifest between
 two facilities`. The caption tells you what is on screen and what to say about
-it. Run the scenes one at a time if you would rather control the pace
-yourself: `./s3show copy`, then `./s3show cat`, then `./s3show tree`, then
-`./s3show dna`.
+it. Every scene holds its last frame on the screen when it is over and waits
+for a key, so the finished picture stays on screen while you talk about it and
+the next part starts when you press a key. Run the scenes one at a time if you
+would rather control the pace yourself: `./s3show copy`, then `./s3show cat`,
+then `./s3show tree`, then `./s3show dna`.
 
 **Know the failure.** If `rclone` is not installed, or the remote is not
 configured, the live commands print one friendly line and exit nonzero. They

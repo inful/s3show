@@ -42,6 +42,11 @@ func (m dnaModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.ready = true
 		return m, nil
 	case tea.KeyMsg:
+		if m.done {
+			// The scene is over and its last frame is on the screen: any
+			// key ends it, so the show can move on.
+			return m, tea.Quit
+		}
 		switch msg.String() {
 		case "q", "esc", "ctrl+c":
 			return m, tea.Quit
@@ -49,7 +54,9 @@ func (m dnaModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, nil
 	case tickMsg:
 		if m.done {
-			return m, tea.Quit
+			// The animation is over: the last frame stays on the screen
+			// until a key is pressed.
+			return m, nil
 		}
 		for _, e := range m.sim.Advance(120) {
 			if e.Kind == scenes.EventSceneDone {
@@ -60,6 +67,9 @@ func (m dnaModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		return m, tea.Tick(tickInterval(m.speed), func(t time.Time) tea.Msg { return tickMsg(t) })
 	case frameMsg:
+		if m.done {
+			return m, nil
+		}
 		m.frames++
 		return m, frame(m.speed)
 	}
@@ -136,7 +146,7 @@ func (m dnaModel) View() string {
 	console = alignBottom(console, bodyRows-2)
 	var b strings.Builder
 	b.WriteString(m.theme.Title.Render("S3SHOW  dna scene"))
-	b.WriteString(m.theme.Dim.Render("   q / esc / ctrl+c to quit"))
+	b.WriteString(keyHint(m.theme, m.done))
 	b.WriteString("\n")
 	b.WriteString(m.theme.Caption.Render("  assembling a molecule from the files that were moved"))
 	b.WriteString("\n\n")

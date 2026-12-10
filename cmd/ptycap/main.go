@@ -27,7 +27,7 @@ import (
 	"github.com/creack/pty"
 )
 
-// timeout bounds the capture. The scenes are animated, so the child does not
+// timeout bounds the capture. The scenes are animated, so the child may not
 // exit on its own; it is stopped once the frames have been drawn.
 const timeout = 20 * time.Second
 
@@ -87,6 +87,14 @@ func main() {
 	}
 	fmt.Fprintf(os.Stderr, "ptycap: %s at %dx%d\n", os.Args[3], cols, rows)
 
+	// The scenes hold their last frame on the screen until a key is
+	// pressed, so the harness presses one for them. A space is harmless
+	// while a scene runs: a scene ignores a key it does not know, so the
+	// space only ends the hold once the scene is over.
+	stopKeys := make(chan struct{})
+	defer close(stopKeys)
+	go pressKeys(ptmx, stopKeys)
+
 	// Stop the child when the capture is over: the scenes animate forever.
 	stop := make(chan struct{})
 	sig := make(chan os.Signal, 1)
@@ -122,6 +130,27 @@ func main() {
 				return
 			}
 			if _, werr := os.Stdout.Write(chunk); werr != nil {
+				return
+			}
+		}
+	}
+}
+
+// pressKeys presses a space for the program under the test, until the
+// capture is over.
+//
+// The key goes to the master side of the pty, so it reaches the program as
+// input. The program under the test reads it as a keypress and acts on it
+// only when it is waiting for one.
+func pressKeys(ptmx *os.File, stop <-chan struct{}) {
+	ticker := time.NewTicker(250 * time.Millisecond)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-stop:
+			return
+		case <-ticker.C:
+			if _, err := ptmx.Write([]byte(" ")); err != nil {
 				return
 			}
 		}

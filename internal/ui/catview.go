@@ -47,6 +47,11 @@ func (m catModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.ready = true
 		return m, nil
 	case tea.KeyMsg:
+		if m.done {
+			// The scene is over and its last frame is on the screen: any
+			// key ends it, so the show can move on.
+			return m, tea.Quit
+		}
 		switch msg.String() {
 		case "q", "esc", "ctrl+c":
 			return m, tea.Quit
@@ -54,7 +59,9 @@ func (m catModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, nil
 	case tickMsg:
 		if m.done {
-			return m, tea.Quit
+			// The animation is over: the last frame stays on the screen
+			// until a key is pressed.
+			return m, nil
 		}
 		m.elapsed += tickInterval(m.speed)
 		for _, e := range m.sim.Advance(60) {
@@ -66,6 +73,9 @@ func (m catModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		return m, tea.Tick(tickInterval(m.speed), func(t time.Time) tea.Msg { return tickMsg(t) })
 	case frameMsg:
+		if m.done {
+			return m, nil
+		}
 		m.frames++
 		return m, frame(m.speed)
 	}
@@ -85,7 +95,7 @@ func (m catModel) View() string {
 	}
 	var b strings.Builder
 	b.WriteString(m.theme.Title.Render("S3SHOW  cat scene"))
-	b.WriteString(m.theme.Dim.Render("   q / esc / ctrl+c to quit"))
+	b.WriteString(keyHint(m.theme, m.done))
 	b.WriteString("\n")
 	b.WriteString(m.theme.Caption.Render(fmt.Sprintf("  streaming %s from %s", m.file, m.facilityName())))
 	b.WriteString("\n\n")
@@ -204,6 +214,11 @@ func (m treeModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.ready = true
 		return m, nil
 	case tea.KeyMsg:
+		if m.done {
+			// The scene is over and its last frame is on the screen: any
+			// key ends it, so the show can move on.
+			return m, tea.Quit
+		}
 		switch msg.String() {
 		case "q", "esc", "ctrl+c":
 			return m, tea.Quit
@@ -211,7 +226,9 @@ func (m treeModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, nil
 	case tickMsg:
 		if m.done {
-			return m, tea.Quit
+			// The animation is over: the last frame stays on the screen
+			// until a key is pressed.
+			return m, nil
 		}
 		for _, e := range m.sim.Advance(160) {
 			if e.Kind == scenes.EventSceneDone {
@@ -222,6 +239,9 @@ func (m treeModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		return m, tea.Tick(tickInterval(m.speed), func(t time.Time) tea.Msg { return tickMsg(t) })
 	case frameMsg:
+		if m.done {
+			return m, nil
+		}
 		m.frames++
 		return m, frame(m.speed)
 	}
@@ -266,7 +286,7 @@ func (m treeModel) View() string {
 	// Each part is a line of its own so that nothing is appended to a line
 	// that was padded to the width of the art.
 	header := []string{
-		m.theme.Title.Render("S3SHOW  tree scene") + m.theme.Dim.Render("   q / esc / ctrl+c to quit"),
+		m.theme.Title.Render("S3SHOW  tree scene") + keyHint(m.theme, m.done),
 		m.theme.Caption.Render(fmt.Sprintf("  growing the tree of %s", m.dir)),
 		"",
 	}

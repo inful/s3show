@@ -37,9 +37,15 @@ capture(){ # capture <outfile> <cols> <rows> <args...>
 }
 
 # The last frame: the screen is cleared and redrawn on every tick.
+#
+# The renderer repaints only the rows that changed, so it moves the cursor to
+# the row it writes next. A cursor move starts a new row, so it is turned
+# into a newline before the other escape sequences are stripped: without it
+# two rows are glued into one line and the line looks wider than the
+# terminal is.
 lastframe(){ # lastframe <raw> <out>
   LC_ALL=C perl -0777 -ne 'my @f=split(/\x1b\[2J/); print $f[-1]' "$1" \
-    | LC_ALL=C perl -pe 's/\e\[[0-9;?]*[A-Za-z]//g; s/\r//g' > "$2"
+    | LC_ALL=C perl -pe 's/\e\[[0-9;]*H/\n/g; s/\e\[[0-9;?]*[A-Za-z]//g; s/\r//g' > "$2"
 }
 # The widest line, counted in CELLS and not in bytes.
 widest(){ # widest <frame>

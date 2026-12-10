@@ -92,6 +92,66 @@ func TestTheModelsSurviveTheirOwnCopies(t *testing.T) {
 	}
 }
 
+// TestTheScenesWaitForAKey proves a scene that is over keeps its last frame
+// on the screen until a key is pressed.
+//
+// A scene that ends by itself tears the alternate screen down, so the frame
+// the presenter wants to talk over is never seen. The scene therefore holds
+// the frame and waits, and any key ends it.
+func TestTheScenesWaitForAKey(t *testing.T) {
+	scen := config.BuiltIn()
+	models := map[string]tea.Model{
+		"cat": catModel{
+			scen: scen, file: config.DefaultCatFile,
+			theme: NewTheme(true), style: NewStyle(true, true),
+			sim: scenes.NewCat(scen, config.DefaultCatFile), speed: 1,
+		}.resizeFor(80, 24),
+		"tree": treeModel{
+			scen: scen, theme: NewTheme(true), style: NewStyle(true, true),
+			sim: scenes.NewTree(scen, ""), speed: 1,
+		}.resizeFor(80, 24),
+		"dna": dnaModel{
+			scen: scen, theme: NewTheme(true), style: NewStyle(true, true),
+			sim: scenes.NewDNA(scen), speed: 1,
+		}.resizeFor(80, 24),
+		"copy": copyModel{
+			scen: scen, theme: NewTheme(true), style: NewStyle(true, true),
+			sim: scenes.NewCopy(scen), speed: 1,
+		}.resizeFor(80, 24),
+	}
+
+	for name, model := range models {
+		// The scene is driven until it is over. A scene that is over asks
+		// for no further tick, which is how it says that it is waiting.
+		var cmd tea.Cmd
+		for i := 0; i < 5000; i++ {
+			m, c := model.Update(tickMsg(time.Time{}))
+			model, cmd = m, c
+			if cmd == nil {
+				break
+			}
+		}
+		if cmd != nil {
+			t.Errorf("the %s scene never ends", name)
+			continue
+		}
+		// The frame says what it waits for, so a presenter knows that the
+		// scene is over and not stuck.
+		if !strings.Contains(model.View(), "press any key") {
+			t.Errorf("the %s scene does not say that it waits for a key", name)
+		}
+		// Any key ends the scene.
+		_, cmd = model.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{'x'}})
+		if cmd == nil {
+			t.Errorf("the %s scene does not end on a key", name)
+			continue
+		}
+		if _, ok := cmd().(tea.QuitMsg); !ok {
+			t.Errorf("the %s scene does not quit on a key", name)
+		}
+	}
+}
+
 // TestTheCatSceneStreamsItsFile proves the cat scene holds the text it has
 // streamed, so the telemetry panel shows what the file holds.
 func TestTheCatSceneStreamsItsFile(t *testing.T) {
