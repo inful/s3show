@@ -48,8 +48,7 @@ func TestLayoutFits(t *testing.T) {
 		am = am.resizeFor(size.w, size.h)
 		for i := 0; i < 200 && !am.sim.Done(); i++ {
 			for _, e := range am.sim.Advance(60) {
-				am.text.WriteString(e.Describe())
-				am.text.WriteString("\n")
+				am.lines = append(am.lines, e.Describe())
 			}
 		}
 		for _, line := range strings.Split(am.View(), "\n") {

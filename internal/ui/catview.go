@@ -13,6 +13,12 @@ import (
 )
 
 // catModel streams the telemetry of one file character by character.
+//
+// The streamed text is held in a slice of lines, not in a
+// strings.Builder. Bubble Tea copies the model on every update, and a
+// builder that has been written to cannot be copied by value: it panics
+// with "illegal use of non-zero Builder copied by value". A slice of lines
+// is copied freely.
 type catModel struct {
 	scen    *config.Scenarios
 	file    string
@@ -20,7 +26,6 @@ type catModel struct {
 	theme   Theme
 	style   Style
 	sim     scenes.Simulation
-	text    strings.Builder
 	lines   []string
 	width   int
 	height  int
@@ -57,8 +62,7 @@ func (m catModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				m.done = true
 				continue
 			}
-			m.text.WriteString(e.Describe())
-			m.text.WriteString("\n")
+			m.lines = append(m.lines, e.Describe())
 		}
 		return m, tea.Tick(tickInterval(m.speed), func(t time.Time) tea.Msg { return tickMsg(t) })
 	case frameMsg:
@@ -86,35 +90,34 @@ func (m catModel) View() string {
 	b.WriteString(m.theme.Caption.Render(fmt.Sprintf("  streaming %s from %s", m.file, m.facilityName())))
 	b.WriteString("\n\n")
 
-	// The rows of the window: a header, a gap, the picture, a gap and the
-	// telemetry. The telemetry is as tall as the lines it holds, and the
-	// picture takes what is left, so the picture grows into the space the
-	// short file does not need.
+	// The rows of the window: a header, a gap, the two panels and a
+	// status line. The telemetry panel is as tall as the lines it holds,
+	// and the picture takes what is left, so the picture grows into the
+	// space the short file does not need.
 	height := m.height
 	if height <= 0 {
 		height = 24
 	}
 
-	content := m.text.String()
-	lines := strings.Split(strings.TrimRight(content, "\n"), "\n")
-	if len(lines) == 1 && lines[0] == "" {
-		lines = nil
-	}
-	streamed := len(lines)
+	streamed := len(m.lines)
+	lines := m.lines
 	if m.cursor && !m.done {
 		lines = append(lines, "_")
 	}
 
 	// The telemetry panel is as tall as the stream it holds, with a little
-	// room for the lines that are still to come.
+	// room for the lines that are still to come. It leaves the picture at
+	// least one row of its own.
 	telemetryRows := len(lines) + 2
-	if telemetryRows > height-6 {
-		telemetryRows = height - 6
+	if telemetryRows > height-7 {
+		telemetryRows = height - 7
 	}
 	if telemetryRows < 3 {
 		telemetryRows = 3
 	}
-	helixRows := height - 4 - telemetryRows
+	// The header, the gap above the panels, the two frames and the status
+	// line take the rest, so the panels end on the last row of the window.
+	helixRows := height - 6 - telemetryRows
 	if helixRows < 0 {
 		helixRows = 0
 	}
@@ -126,7 +129,7 @@ func (m catModel) View() string {
 		}
 		phase := float64(m.frames) * 0.12
 		helix := Helix(helixWidth, helixRows, phase, 0.8, m.style)
-		for _, line := range Panel("molecule", helix, m.width, helixRows+2, m.style) {
+		for _, line := range Panel("helix", helix, m.width, helixRows+2, m.style) {
 			b.WriteString(line)
 			b.WriteString("\n")
 		}
